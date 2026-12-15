@@ -96,8 +96,8 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       en: "Timing — Pending",
     },
     venue: {
-      bn: "বিবাহ বাসর — নির্ধারিত হবে",
-      en: "Venue — Pending",
+      bn: "প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর",
+      en: "Pravashini Banquet, Sodepur",
     },
     description: {
       bn: "সানাইয়ের সুরে শুভদৃষ্টি, মালাবদল, সাতপাক ও সিঁদুরদানের মাধ্যমে দুটি হৃদয়ের পবিত্র মিলন।",

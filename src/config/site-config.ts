@@ -43,15 +43,20 @@ export const SITE_CONFIG = {
       en: "25 January 2027",
     },
     venue: {
-      status: "pending" as const,
+      status: "confirmed" as "pending" | "confirmed",
       name: {
-        bn: "বিবাহ বাসর শীঘ্রই ঘোষিত হবে",
-        en: "Venue — Pending confirmation",
+        bn: "প্রবাসিনী ব্যাঙ্কোয়েট",
+        en: "Pravashini Banquet",
       },
       address: {
-        bn: "সম্পূর্ণ ঠিকানা ও দিকনির্দেশনা পরবর্তী পর্যায়ে যুক্ত হবে",
-        en: "Complete venue address and directions will be added in an upcoming update",
+        bn: "সোদপুর, কলকাতা, পশ্চিমবঙ্গ",
+        en: "Sodepur, Kolkata, West Bengal",
       },
+      mapsUrl: "https://maps.app.goo.gl/ktVL64GVZWuUDnb29?g_st=aw",
+      mapQuery: "Pravashini Banquet, Sodepur, Kolkata, West Bengal" as
+        | string
+        | null,
+      embedUrl: null as string | null,
     },
     otherEventsStatus: "pending" as const,
     familyInfoStatus: "pending" as const,

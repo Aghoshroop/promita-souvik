@@ -14,6 +14,11 @@ import { BilingualText } from "@/components/typography/BilingualText";
  */
 export function VenueShowcase() {
   const { language, t } = useLanguage();
+  const resolvedEmbedUrl =
+    SITE_CONFIG.wedding.venue.embedUrl ??
+    (SITE_CONFIG.wedding.venue.mapQuery
+      ? `https://maps.google.com/maps?q=${encodeURIComponent(SITE_CONFIG.wedding.venue.mapQuery)}&z=16&output=embed`
+      : null);
 
   return (
     <section
@@ -131,97 +136,159 @@ export function VenueShowcase() {
             </div>
 
             <div className="mt-6 pt-2">
-              <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-antique-gold/65 bg-ivory px-4 py-1.5 text-xs font-medium text-text-brown">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-antique-gold"
-                />
+              <a
+                href={SITE_CONFIG.wedding.venue.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-vermilion/45 bg-vermilion px-5 py-2 text-xs font-medium text-ivory shadow-xs transition-colors hover:bg-secondary-red"
+              >
+                <span aria-hidden="true">📍</span>
                 <BilingualText
                   text={TRANSLATIONS.invitation.venueSection.directionsPending}
                   as="span"
                   variant="caption"
                 />
-              </span>
+              </a>
             </div>
           </div>
 
-          {/* Right Architectural Map Placeholder */}
-          <div className="relative flex min-h-[260px] flex-col items-center justify-center overflow-hidden border-t border-antique-gold/35 bg-[#EDE2C8] p-6 text-center md:col-span-7 md:min-h-[320px] md:border-t-0 md:border-l">
-            {/* Subtle cartographic grid lines */}
-            <svg
-              viewBox="0 0 400 280"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+          {/* Right Live Map Embed or Click-to-Route Map Card */}
+          {resolvedEmbedUrl ? (
+            <div className="relative min-h-[280px] overflow-hidden border-t border-antique-gold/35 bg-[#EAE0C8] md:col-span-7 md:min-h-[340px] md:border-t-0 md:border-l">
+              <iframe
+                title={t(SITE_CONFIG.wedding.venue.name)}
+                src={resolvedEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-full min-h-[280px] w-full border-0 md:min-h-[340px]"
+              />
+              <a
+                href={SITE_CONFIG.wedding.venue.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute right-3 bottom-3 z-10 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-antique-gold bg-ivory/95 px-3.5 py-1.5 text-xs font-medium text-vermilion shadow-md backdrop-blur-xs transition-colors hover:bg-vermilion hover:text-ivory"
+              >
+                <BilingualText
+                  text={TRANSLATIONS.invitation.venueSection.openLiveMap}
+                  as="span"
+                  variant="caption"
+                />
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          ) : (
+            <a
+              href={SITE_CONFIG.wedding.venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t(TRANSLATIONS.invitation.venueSection.openLiveMap)}
+              className="group relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden border-t border-antique-gold/35 bg-[#EAE0C8] text-center md:col-span-7 md:min-h-[340px] md:border-t-0 md:border-l"
             >
-              <path
-                d="M0 72 Q120 45 240 88 T400 66"
-                stroke="#C49A52"
-                strokeWidth="2"
-                fill="none"
-              />
-              <path
-                d="M0 190 Q160 220 280 165 T400 198"
-                stroke="#C49A52"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <path
-                d="M95 0 Q125 140 88 280"
-                stroke="#C49A52"
-                strokeWidth="1.5"
-                fill="none"
-              />
-              <path
-                d="M285 0 Q255 130 302 280"
-                stroke="#C49A52"
-                strokeWidth="2"
-                fill="none"
-              />
-              <circle
-                cx="200"
-                cy="140"
-                r="66"
-                stroke="#C49A52"
-                strokeWidth="1"
-                strokeDasharray="4 4"
-                fill="none"
-              />
-            </svg>
-
-            <div className="relative z-10 max-w-xs rounded-2xl border border-antique-gold/60 bg-ivory/95 px-5 py-4 shadow-md backdrop-blur-xs">
-              <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-vermilion text-ivory">
+              <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
+                {/* Architectural map-style canvas with roads, blocks & central pin */}
                 <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
+                  viewBox="0 0 420 300"
+                  preserveAspectRatio="none"
                   aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
                 >
+                  <rect width="420" height="300" fill="#EAE0C8" />
+                  <rect x="28" y="24" width="84" height="58" rx="8" fill="#DDE2C6" />
+                  <rect x="295" y="192" width="95" height="72" rx="8" fill="#DDE2C6" />
                   <path
-                    d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
+                    d="M0 105 H420 M0 205 H420 M135 0 V300 M275 0 V300"
+                    stroke="#F7F0DE"
+                    strokeWidth="6"
+                    fill="none"
                   />
-                  <circle cx="12" cy="9.5" r="2.2" fill="currentColor" />
+                  <path
+                    d="M0 64 Q140 36 250 92 T420 58"
+                    stroke="#FAF4E6"
+                    strokeWidth="10"
+                    fill="none"
+                  />
+                  <path
+                    d="M0 64 Q140 36 250 92 T420 58"
+                    stroke="#C49A52"
+                    strokeOpacity="0.45"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M84 0 Q122 150 76 300"
+                    stroke="#FAF4E6"
+                    strokeWidth="9"
+                    fill="none"
+                  />
+                  <path
+                    d="M320 0 Q278 145 330 300"
+                    stroke="#FAF4E6"
+                    strokeWidth="9"
+                    fill="none"
+                  />
+                  <circle
+                    cx="210"
+                    cy="145"
+                    r="62"
+                    stroke="#C49A52"
+                    strokeWidth="1.2"
+                    strokeDasharray="4 4"
+                    fill="rgba(196,154,82,0.08)"
+                  />
                 </svg>
+
+                <div className="relative z-10 max-w-xs rounded-2xl border border-antique-gold/65 bg-ivory/95 px-5 py-4 shadow-lg backdrop-blur-xs transition-transform duration-200 group-hover:-translate-y-0.5">
+                  <div className="relative mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-vermilion text-ivory shadow-sm">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 animate-ping rounded-full bg-vermilion/30"
+                    />
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="relative z-10"
+                    >
+                      <path
+                        d="M12 21s7-6.2 7-11.5A7 7 0 1 0 5 9.5C5 14.8 12 21 12 21Z"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <circle cx="12" cy="9.5" r="2.2" fill="currentColor" />
+                    </svg>
+                  </div>
+
+                  <BilingualText
+                    text={
+                      TRANSLATIONS.invitation.venueSection.mapPlaceholderTitle
+                    }
+                    as="p"
+                    variant="subheading"
+                    className="text-base text-vermilion sm:text-lg"
+                  />
+                  <BilingualText
+                    text={
+                      TRANSLATIONS.invitation.venueSection.mapPlaceholderSubtitle
+                    }
+                    as="p"
+                    variant="caption"
+                    className="mt-1 text-text-brown"
+                  />
+                  <span className="mt-3.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-antique-gold bg-warm-cream px-4 py-1 text-xs font-medium text-vermilion transition-colors group-hover:bg-vermilion group-hover:text-ivory">
+                    <BilingualText
+                      text={TRANSLATIONS.invitation.venueSection.openLiveMap}
+                      as="span"
+                      variant="caption"
+                    />
+                    <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
               </div>
-              <BilingualText
-                text={TRANSLATIONS.invitation.venueSection.mapPlaceholderTitle}
-                as="p"
-                variant="subheading"
-                className="text-base text-vermilion sm:text-lg"
-              />
-              <BilingualText
-                text={
-                  TRANSLATIONS.invitation.venueSection.mapPlaceholderSubtitle
-                }
-                as="p"
-                variant="caption"
-                className="mt-1 text-text-brown"
-              />
-            </div>
-          </div>
+            </a>
+          )}
         </div>
       </div>
     </section>

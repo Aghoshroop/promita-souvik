@@ -112,20 +112,78 @@ export function FamiliesUnion() {
             <BilingualText
               text={brideFamily.relationNote}
               as="p"
-              variant="body"
-              className="mt-2 font-medium text-vermilion/90"
+              variant="caption"
+              className="mt-1.5 text-vermilion/85"
             />
-            <p
-              lang={language}
-              className={cn(
-                "mt-3 max-w-xs text-sm text-text-brown/85",
-                language === "bn"
-                  ? "font-bengali-sans leading-[1.7]"
-                  : "font-english-sans leading-relaxed"
-              )}
-            >
-              {t(TRANSLATIONS.invitation.familiesSection.pendingMembers)}
-            </p>
+            {brideFamily.father && brideFamily.mother ? (
+              <div className="mt-5 space-y-2.5">
+                <div>
+                  <BilingualText
+                    text={TRANSLATIONS.invitation.familiesSection.fatherLabel}
+                    as="span"
+                    variant="caption"
+                    className="block text-[11px] text-text-brown/80"
+                  />
+                  <BilingualText
+                    text={brideFamily.father}
+                    as="p"
+                    variant="subheading"
+                    className="mt-0.5 text-dark-brown"
+                  />
+                </div>
+
+                <BilingualText
+                  text={TRANSLATIONS.invitation.familiesSection.andLabel}
+                  as="span"
+                  variant="caption"
+                  className="block text-antique-gold"
+                />
+
+                <div>
+                  <BilingualText
+                    text={TRANSLATIONS.invitation.familiesSection.motherLabel}
+                    as="span"
+                    variant="caption"
+                    className="block text-[11px] text-text-brown/80"
+                  />
+                  <BilingualText
+                    text={brideFamily.mother}
+                    as="p"
+                    variant="subheading"
+                    className="mt-0.5 text-dark-brown"
+                  />
+                </div>
+
+                {brideFamily.brother && (
+                  <div className="border-t border-antique-gold/30 pt-2.5">
+                    <BilingualText
+                      text={TRANSLATIONS.invitation.familiesSection.brotherLabel}
+                      as="span"
+                      variant="caption"
+                      className="block text-[11px] text-text-brown/80"
+                    />
+                    <BilingualText
+                      text={brideFamily.brother}
+                      as="p"
+                      variant="subheading"
+                      className="mt-0.5 text-dark-brown"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p
+                lang={language}
+                className={cn(
+                  "mt-3 max-w-xs text-sm text-text-brown/85",
+                  language === "bn"
+                    ? "font-bengali-sans leading-[1.7]"
+                    : "font-english-sans leading-relaxed"
+                )}
+              >
+                {t(TRANSLATIONS.invitation.familiesSection.pendingMembers)}
+              </p>
+            )}
           </div>
 
           {/* Mobile Horizontal Hairline */}

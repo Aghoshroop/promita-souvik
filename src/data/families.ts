@@ -4,14 +4,17 @@ export interface FamilySection {
   id: "bride-family" | "groom-family";
   surnameTitle: LocalizedText;
   relationNote: LocalizedText;
+  father?: LocalizedText;
+  mother?: LocalizedText;
+  brother?: LocalizedText;
   detailsStatus: "pending" | "ready";
   placeholderMessage: LocalizedText;
 }
 
 /**
  * Centralized family structure.
- * Only supplied surnames (Ghosh & Chowdhuri) are represented in Phase 01;
- * individual family member names remain pending until provided.
+ * Bride's family members (Prabir Ghosh, Mithu Ghosh & Pratim Ghosh) are confirmed;
+ * Groom's family member names remain pending until provided.
  */
 export const FAMILY_DATA: FamilySection[] = [
   {
@@ -24,10 +27,22 @@ export const FAMILY_DATA: FamilySection[] = [
       bn: "কনে প্রমিতা ঘোষের পরিবার",
       en: "Family of the Bride, Promita Ghosh",
     },
-    detailsStatus: "pending",
+    father: {
+      bn: "প্রবীর ঘোষ",
+      en: "Prabir Ghosh",
+    },
+    mother: {
+      bn: "মিঠু ঘোষ",
+      en: "Mithu Ghosh",
+    },
+    brother: {
+      bn: "প্রতিম ঘোষ",
+      en: "Pratim Ghosh",
+    },
+    detailsStatus: "ready",
     placeholderMessage: {
-      bn: "পরিবারের সদস্যদের নাম ও শুভেচ্ছা বার্তা পরবর্তী পর্যায়ে যুক্ত করা হবে।",
-      en: "Family members' names and blessings will be added once confirmed.",
+      bn: "পিতা: প্রবীর ঘোষ • মাতা: মিঠু ঘোষ • ভ্রাতা: প্রতিম ঘোষ",
+      en: "Father: Prabir Ghosh • Mother: Mithu Ghosh • Brother: Pratim Ghosh",
     },
   },
   {

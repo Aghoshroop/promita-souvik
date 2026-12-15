@@ -327,6 +327,22 @@ export const TRANSLATIONS = {
         bn: "বর পক্ষ",
         en: "Groom's Side",
       },
+      fatherLabel: {
+        bn: "পিতা",
+        en: "Father",
+      },
+      motherLabel: {
+        bn: "মাতা",
+        en: "Mother",
+      },
+      brotherLabel: {
+        bn: "ভ্রাতা",
+        en: "Brother",
+      },
+      andLabel: {
+        bn: "ও",
+        en: "&",
+      },
       pendingMembers: {
         bn: "পরিবারের সদস্যদের নাম ও বিবরণ শীঘ্রই যুক্ত হবে",
         en: "Family members' names & details — Pending",
@@ -376,8 +392,8 @@ export const TRANSLATIONS = {
         seconds: { bn: "সেকেন্ড", en: "Seconds" },
       },
       venuePendingNote: {
-        bn: "বিবাহ বাসর ও অনুষ্ঠান সূচি শীঘ্রই যুক্ত হবে",
-        en: "Venue & ceremony schedule — Pending confirmation",
+        bn: "স্থান: প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর • লগ্ন সময় শীঘ্রই যুক্ত হবে",
+        en: "Venue: Pravashini Banquet, Sodepur • Ceremony timing pending",
       },
       addToCalendar: {
         bn: "ক্যালেন্ডারে যোগ করুন",
@@ -406,8 +422,8 @@ export const TRANSLATIONS = {
         en: "With the blessings of both the Ghosh and Chowdhuri families, we cordially invite you to grace the wedding ceremony of Promita Ghosh and Souvik Chowdhuri on Monday, 25 January 2027.",
       },
       letterPendingNote: {
-        bn: "বিবাহ বাসরের সম্পূর্ণ ঠিকানা ও অনুষ্ঠান সূচি শীঘ্রই যুক্ত করা হবে।",
-        en: "Complete venue details and ceremony timings will be updated soon.",
+        bn: "বিবাহ বাসর: প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর • বিস্তারিত সময়সূচি শীঘ্রই যুক্ত হবে।",
+        en: "Venue: Pravashini Banquet, Sodepur • Detailed ceremony timings will be updated soon.",
       },
       closeLabel: {
         bn: "বন্ধ করুন",
@@ -438,16 +454,20 @@ export const TRANSLATIONS = {
         en: "THE WEDDING VENUE",
       },
       directionsPending: {
-        bn: "দিকনির্দেশনা শীঘ্রই যুক্ত হবে",
-        en: "Directions Coming Soon",
+        bn: "গুগল ম্যাপে দিকনির্দেশনা",
+        en: "Open Directions",
       },
       mapPlaceholderTitle: {
-        bn: "ভেন্যু মানচিত্র (অপেক্ষমাণ)",
-        en: "Venue Map — Pending",
+        bn: "বিবাহ বাসর অবস্থান",
+        en: "Wedding Venue Location",
       },
       mapPlaceholderSubtitle: {
-        bn: "ভেন্যু চূড়ান্ত হলেই এখানে লাইভ গুগল ম্যাপ যুক্ত করা হবে",
-        en: "Interactive Google Map will appear here once venue is finalized",
+        bn: "গুগল ম্যাপে লাইভ অবস্থান ও রুট দেখতে নিচের বোতামে ক্লিক করুন",
+        en: "Open Google Maps to view live location & route",
+      },
+      openLiveMap: {
+        bn: "লাইভ ম্যাপ খুলুন",
+        en: "Open Live Map",
       },
     },
     rsvpSection: {
