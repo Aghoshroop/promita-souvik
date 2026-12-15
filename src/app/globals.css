@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Traditional Bengali Wedding Color System */
+  --color-vermilion: #811f1a;
+  --color-deep-red: #681714;
+  --color-secondary-red: #a52a22;
+  --color-antique-gold: #c49a52;
+  --color-light-gold: #e0bc77;
+  --color-ivory: #f7f0de;
+  --color-warm-cream: #ede1c5;
+  --color-dark-brown: #34231d;
+  --color-text-brown: #59432c;
+
+  /* Semantic aliases */
+  --background: var(--color-ivory);
+  --foreground: var(--color-dark-brown);
+  --surface-card: var(--color-warm-cream);
+  --border-ornament: rgba(196, 154, 82, 0.45);
+  --border-ornament-strong: rgba(196, 154, 82, 0.78);
+}
+
+@theme inline {
+  --color-vermilion: var(--color-vermilion);
+  --color-deep-red: var(--color-deep-red);
+  --color-secondary-red: var(--color-secondary-red);
+  --color-antique-gold: var(--color-antique-gold);
+  --color-light-gold: var(--color-light-gold);
+  --color-ivory: var(--color-ivory);
+  --color-warm-cream: var(--color-warm-cream);
+  --color-dark-brown: var(--color-dark-brown);
+  --color-text-brown: var(--color-text-brown);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-bengali-serif: var(--font-noto-serif-bengali), "Noto Serif Bengali", serif;
+  --font-bengali-sans: var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+  --font-english-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-english-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--color-ivory);
+  color: var(--color-dark-brown);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--color-ivory);
+  color: var(--color-dark-brown);
+  font-family: var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Language-specific script safety: never route Bengali text through English fonts */
+[lang="bn"],
+.font-bengali-serif {
+  font-family: var(--font-noto-serif-bengali), "Noto Serif Bengali", serif;
+}
+
+.font-bengali-sans {
+  font-family: var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+}
+
+[lang="en"],
+.font-english-sans {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+.font-english-serif {
+  font-family: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+}
+
+/* Subtle artisanal paper texture overlay for parchment and crimson surfaces */
+.wedding-texture-overlay {
+  background-image: radial-gradient(
+      rgba(196, 154, 82, 0.08) 0.75px,
+      transparent 0.75px
+    ),
+    radial-gradient(rgba(52, 35, 29, 0.035) 0.75px, transparent 0.75px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Lightweight CSS decorative animations */
+@keyframes wedding-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wedding-flame-glow {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scaleY(1.06) scaleX(0.95);
+    opacity: 1;
+  }
+}
+
+@keyframes wedding-sway-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes wedding-aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+.animate-alpana-slow {
+  animation: wedding-spin-slow 72s linear infinite;
+}
+
+.animate-mandala-slow {
+  animation: wedding-spin-slow 64s linear infinite;
+}
+
+.animate-aurora-glow {
+  animation: wedding-aurora-drift 12s ease-in-out infinite;
+}
+
+.animate-diya-flame {
+  transform-origin: center bottom;
+  animation: wedding-flame-glow 2.8s ease-in-out infinite;
+}
+
+.animate-garland-sway {
+  animation: wedding-sway-gentle 4.5s ease-in-out infinite;
+}
+
+/* Disable motion on reduced-motion preference and keep mobile lightweight */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-alpana-slow,
+  .animate-mandala-slow,
+  .animate-aurora-glow,
+  .animate-diya-flame,
+  .animate-garland-sway {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .animate-alpana-slow {
+    animation: none;
+  }
+}
+
+/* Focus outline accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 3px;
+}
