@@ -23,12 +23,12 @@ export function VenueShowcase() {
   return (
     <section
       id="venue"
-      className="wedding-texture-overlay relative z-20 flex min-h-[84svh] w-full items-center overflow-hidden bg-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
+      className="wedding-texture-overlay relative z-20 flex min-h-[84svh] w-full items-center overflow-x-clip bg-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
     >
-      {/* Top-Left & Top-Right Symmetrical Marigold Garlands (anchored cleanly without scroll parallax) */}
+      {/* Top-Left & Top-Right Symmetrical Marigold Garlands tucked cleanly under Section 7 (#schedule z-30) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-[5]"
+        className="pointer-events-none absolute -top-3 left-0 z-[5] sm:-top-4"
       >
         <div className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]">
           <Image
@@ -44,7 +44,7 @@ export function VenueShowcase() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 z-[5] -scale-x-100"
+        className="pointer-events-none absolute -top-3 right-0 z-[5] sm:-top-4"
       >
         <div
           className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]"
@@ -56,7 +56,7 @@ export function VenueShowcase() {
             width={384}
             height={600}
             sizes="(max-width: 640px) 96px, (max-width: 768px) 145px, 175px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
+            className="h-auto w-full -scale-x-100 drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
           />
         </div>
       </div>

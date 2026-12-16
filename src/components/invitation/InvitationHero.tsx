@@ -38,7 +38,7 @@ export function InvitationHero({
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-4 py-20 text-center text-ivory sm:px-6 lg:px-8"
+      className="relative z-30 flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-4 py-20 text-center text-ivory sm:px-6 lg:px-8"
       style={{
         background:
           "radial-gradient(circle at 52% 45%, #8D551F 0%, #6D3D17 34%, #4D1D14 72%, #34110C 100%)",

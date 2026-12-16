@@ -18,7 +18,7 @@ export function CeremonySchedule() {
   return (
     <section
       id="schedule"
-      className="wedding-texture-overlay relative z-20 overflow-hidden bg-gradient-to-b from-ivory via-ivory to-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
+      className="wedding-texture-overlay relative z-30 overflow-hidden bg-gradient-to-b from-ivory via-ivory to-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
     >
       {/* Subtle centered mandala watermark behind middle of timeline */}
       <div
@@ -44,7 +44,7 @@ export function CeremonySchedule() {
         aria-hidden="true"
         className="js-schedule-item pointer-events-none absolute bottom-0 left-1 z-[5] sm:left-4 lg:left-10"
       >
-        <div className="js-parallax-up w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
+        <div className="w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
           <Image
             src="/images/banana-plant.png"
             alt=""
@@ -57,16 +57,16 @@ export function CeremonySchedule() {
       </div>
       <div
         aria-hidden="true"
-        className="js-schedule-item pointer-events-none absolute right-1 bottom-0 z-[5] -scale-x-100 sm:right-4 lg:right-10"
+        className="js-schedule-item pointer-events-none absolute right-1 bottom-0 z-[5] sm:right-4 lg:right-10"
       >
-        <div className="js-parallax-up w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
+        <div className="w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
           <Image
             src="/images/banana-plant.png"
             alt=""
             width={683}
             height={988}
             sizes="(max-width: 640px) 88px, (max-width: 768px) 126px, (max-width: 1024px) 150px, 170px"
-            className="h-auto w-full drop-shadow-[0_10px_20px_rgba(52,35,29,0.2)] select-none"
+            className="h-auto w-full -scale-x-100 drop-shadow-[0_10px_20px_rgba(52,35,29,0.2)] select-none"
           />
         </div>
       </div>
