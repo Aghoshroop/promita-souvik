@@ -40,7 +40,7 @@ function seededUnit(seed: number): number {
   return x - Math.floor(x);
 }
 
-const PETALS: PetalSpec[] = Array.from({ length: 42 }, (_, i) => {
+const PETALS: PetalSpec[] = Array.from({ length: 130 }, (_, i) => {
   const r1 = seededUnit(i + 1);
   const r2 = seededUnit(i + 101);
   const r3 = seededUnit(i + 201);
@@ -49,20 +49,20 @@ const PETALS: PetalSpec[] = Array.from({ length: 42 }, (_, i) => {
 
   const variantRoll = seededUnit(i + 501);
   const variant: PetalSpec["variant"] =
-    variantRoll < 0.48 ? "rose" : variantRoll < 0.84 ? "marigold" : "fleck";
+    variantRoll < 0.52 ? "rose" : variantRoll < 0.88 ? "marigold" : "fleck";
 
   return {
     id: i,
-    leftPercent: 3 + r1 * 94,
-    size: variant === "fleck" ? 6 + r2 * 6 : 12 + r2 * 11,
-    delay: r3 * 1.9,
-    duration: 4.2 + r4 * 2.5,
-    swayX: (r5 - 0.5) * 90,
-    startRotate: Math.round(r1 * 220 - 110),
-    endRotate: Math.round(r2 * 420 + (r5 > 0.5 ? 160 : -160)),
+    leftPercent: 1 + r1 * 98,
+    size: variant === "fleck" ? 7 + r2 * 6 : 14 + r2 * 14,
+    delay: r3 * 3.2,
+    duration: 4.3 + r4 * 2.8,
+    swayX: (r5 - 0.5) * 105,
+    startRotate: Math.round(r1 * 240 - 120),
+    endRotate: Math.round(r2 * 460 + (r5 > 0.5 ? 180 : -180)),
     flipX: r4 > 0.5 ? 180 : -180,
     color: PETAL_COLORS[i % PETAL_COLORS.length],
-    opacity: 0.8 + r3 * 0.18,
+    opacity: 0.84 + r3 * 0.15,
     variant,
   };
 });
