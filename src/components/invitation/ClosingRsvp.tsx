@@ -8,7 +8,6 @@ import { WEDDING_DATA } from "@/data/wedding";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { OrnamentalDivider } from "@/components/decorative/OrnamentalDivider";
-import { GathbandhanMotif } from "@/components/decorative/CeremonialAccents";
 import { BilingualText } from "@/components/typography/BilingualText";
 
 /**
@@ -123,9 +122,26 @@ export function ClosingRsvp() {
           <span>{t(TRANSLATIONS.invitation.hero.groomFirst)}</span>
         </p>
 
-        {/* Sacred Gathbandhan (গাটছড়া) Emblem Box */}
-        <div className="js-reveal-item my-5 inline-flex items-center justify-center rounded-2xl border border-light-gold/30 bg-deep-red/60 px-8 py-4 shadow-[0_14px_34px_-12px_rgba(20,4,3,0.55)]">
-          <GathbandhanMotif className="h-20 w-32 sm:h-24 sm:w-40" />
+        {/* Couple Gathbandhan Illustration */}
+        <div className="js-reveal-item relative my-5 flex items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-52 w-52 rounded-full blur-xl sm:h-64 sm:w-64"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(247,240,222,0.22) 0%, rgba(224,188,119,0.14) 48%, transparent 74%)",
+            }}
+          />
+          <div className="relative z-10 w-[160px] sm:w-[195px] md:w-[215px]">
+            <Image
+              src="/images/rsvp-couple.png"
+              alt=""
+              width={380}
+              height={572}
+              sizes="(max-width: 640px) 160px, (max-width: 768px) 195px, 215px"
+              className="h-auto w-full drop-shadow-[0_14px_28px_rgba(20,4,3,0.48)] select-none"
+            />
+          </div>
         </div>
 
         <div className="js-reveal-item">
