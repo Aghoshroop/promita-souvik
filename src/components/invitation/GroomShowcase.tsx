@@ -29,15 +29,17 @@ export function GroomShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute -top-4 right-2 z-[5] sm:-top-5 sm:right-6 lg:right-10"
       >
-        <div className="animate-garland-sway w-[70px] sm:w-[98px] md:w-[114px] lg:w-[128px]">
-          <Image
-            src="/images/hero-diya-lamp.png"
-            alt=""
-            width={248}
-            height={576}
-            sizes="(max-width: 640px) 70px, (max-width: 768px) 98px, (max-width: 1024px) 114px, 128px"
-            className="h-auto w-full drop-shadow-[0_12px_26px_rgba(255,210,115,0.34)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div className="animate-garland-sway w-[70px] sm:w-[98px] md:w-[114px] lg:w-[128px]">
+            <Image
+              src="/images/hero-diya-lamp.png"
+              alt=""
+              width={248}
+              height={576}
+              sizes="(max-width: 640px) 70px, (max-width: 768px) 98px, (max-width: 1024px) 114px, 128px"
+              className="h-auto w-full drop-shadow-[0_12px_26px_rgba(255,210,115,0.34)] select-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -46,7 +48,7 @@ export function GroomShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute bottom-2 left-2 z-[5] sm:bottom-4 sm:left-6 lg:left-10"
       >
-        <div className="w-[88px] sm:w-[128px] md:w-[150px] lg:w-[170px]">
+        <div className="js-parallax-up w-[88px] sm:w-[128px] md:w-[150px] lg:w-[170px]">
           <Image
             src="/images/bride-urli.png"
             alt=""

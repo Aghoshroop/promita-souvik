@@ -42,7 +42,7 @@ export function CeremonySchedule() {
         aria-hidden="true"
         className="js-schedule-item pointer-events-none absolute bottom-0 left-1 z-[5] sm:left-4 lg:left-10"
       >
-        <div className="w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
+        <div className="js-parallax-up w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
           <Image
             src="/images/banana-plant.png"
             alt=""
@@ -57,7 +57,7 @@ export function CeremonySchedule() {
         aria-hidden="true"
         className="js-schedule-item pointer-events-none absolute right-1 bottom-0 z-[5] -scale-x-100 sm:right-4 lg:right-10"
       >
-        <div className="w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
+        <div className="js-parallax-up w-[88px] sm:w-[126px] md:w-[150px] lg:w-[170px]">
           <Image
             src="/images/banana-plant.png"
             alt=""

@@ -25,15 +25,17 @@ export function BrideShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute top-0 left-0 z-[5]"
       >
-        <div className="animate-garland-sway w-[108px] sm:w-[155px] md:w-[190px] lg:w-[220px]">
-          <Image
-            src="/images/bride-garland.png"
-            alt=""
-            width={384}
-            height={600}
-            sizes="(max-width: 640px) 108px, (max-width: 768px) 155px, (max-width: 1024px) 190px, 220px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.22)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div className="animate-garland-sway w-[108px] sm:w-[155px] md:w-[190px] lg:w-[220px]">
+            <Image
+              src="/images/bride-garland.png"
+              alt=""
+              width={384}
+              height={600}
+              sizes="(max-width: 640px) 108px, (max-width: 768px) 155px, (max-width: 1024px) 190px, 220px"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.22)] select-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -42,7 +44,7 @@ export function BrideShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute right-2 bottom-2 z-[5] sm:right-8 sm:bottom-4 lg:right-12"
       >
-        <div className="w-[88px] sm:w-[130px] md:w-[155px] lg:w-[175px]">
+        <div className="js-parallax-up w-[88px] sm:w-[130px] md:w-[155px] lg:w-[175px]">
           <Image
             src="/images/bride-urli.png"
             alt=""

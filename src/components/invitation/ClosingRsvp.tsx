@@ -47,15 +47,17 @@ export function ClosingRsvp() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute -top-4 left-2 z-[5] sm:-top-5 sm:left-8 lg:left-14"
       >
-        <div className="animate-garland-sway w-[64px] sm:w-[92px] md:w-[106px]">
-          <Image
-            src="/images/hero-diya-lamp.png"
-            alt=""
-            width={248}
-            height={576}
-            sizes="(max-width: 640px) 64px, (max-width: 768px) 92px, 106px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(255,210,115,0.3)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div className="animate-garland-sway w-[64px] sm:w-[92px] md:w-[106px]">
+            <Image
+              src="/images/hero-diya-lamp.png"
+              alt=""
+              width={248}
+              height={576}
+              sizes="(max-width: 640px) 64px, (max-width: 768px) 92px, 106px"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(255,210,115,0.3)] select-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -63,18 +65,20 @@ export function ClosingRsvp() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute -top-4 right-2 z-[5] sm:-top-5 sm:right-8 lg:right-14"
       >
-        <div
-          className="animate-garland-sway w-[64px] sm:w-[92px] md:w-[106px]"
-          style={{ animationDelay: "-2s" }}
-        >
-          <Image
-            src="/images/hero-diya-lamp.png"
-            alt=""
-            width={248}
-            height={576}
-            sizes="(max-width: 640px) 64px, (max-width: 768px) 92px, 106px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(255,210,115,0.3)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div
+            className="animate-garland-sway w-[64px] sm:w-[92px] md:w-[106px]"
+            style={{ animationDelay: "-2s" }}
+          >
+            <Image
+              src="/images/hero-diya-lamp.png"
+              alt=""
+              width={248}
+              height={576}
+              sizes="(max-width: 640px) 64px, (max-width: 768px) 92px, 106px"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(255,210,115,0.3)] select-none"
+            />
+          </div>
         </div>
       </div>
 

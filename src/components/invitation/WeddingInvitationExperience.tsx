@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TRANSLATIONS } from "@/data/translations";
 import { WEDDING_DATA } from "@/data/wedding";
@@ -9,6 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import {
   animateFadeIn,
+  animateGentleParallax,
   animateSectionChildrenSlow,
   refreshAllScrollTriggers,
 } from "@/components/animation/gsap-utils";
@@ -54,11 +56,19 @@ const AUDIO_FADE_MS = 4500;
  */
 export function WeddingInvitationExperience() {
   const { language, t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
   const mainRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeRafRef = useRef<number | null>(null);
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     return () => {
@@ -85,14 +95,16 @@ export function WeddingInvitationExperience() {
         document.querySelectorAll(".js-schedule-item").forEach((item) => {
           animateFadeIn(item, {
             trigger: item,
-            start: "top 68%",
-            duration: 1.05,
-            y: 28,
+            start: "top 82%",
+            duration: 1.25,
+            y: 22,
           });
         });
 
         animateSectionChildrenSlow("#venue");
         animateSectionChildrenSlow("#rsvp");
+        animateGentleParallax(".js-parallax-up", -28);
+        animateGentleParallax(".js-parallax-down", 28);
         refreshAllScrollTriggers();
       }, mainRef);
     });
@@ -223,6 +235,15 @@ export function WeddingInvitationExperience() {
         onOpenStart={handleEnvelopeTapStart}
         onOpenComplete={handleOpenComplete}
       />
+
+      {/* Delicate Gold Scroll Progress Hairline */}
+      {isEnvelopeOpen && !prefersReducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothProgress }}
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-antique-gold via-light-gold to-antique-gold"
+        />
+      )}
 
       {/* Right-Edge Section Progress Dots (Desktop / Tablet) */}
       {isEnvelopeOpen && (

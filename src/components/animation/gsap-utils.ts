@@ -66,13 +66,18 @@ export function animateFadeIn(
 
   return gsap.fromTo(
     target,
-    { autoAlpha: 0, y: isMobileViewport() ? Math.min(y, 12) : y },
+    {
+      autoAlpha: 0,
+      y: isMobileViewport() ? Math.min(y, 14) : y,
+      scale: 0.98,
+    },
     {
       autoAlpha: 1,
       y: 0,
+      scale: 1,
       duration,
       delay,
-      ease: "power2.out",
+      ease: "power3.out",
       clearProps: "transform",
       scrollTrigger: {
         trigger,
@@ -290,11 +295,15 @@ export function animateSectionChildrenSlow(
   if (children.length === 0) return null;
 
   if (shouldReduceMotion()) {
-    gsap.set(children, { autoAlpha: 1, y: 0 });
+    gsap.set(children, { autoAlpha: 1, y: 0, scale: 1 });
     return null;
   }
 
-  gsap.set(children, { autoAlpha: 0, y: isMobileViewport() ? 18 : 28 });
+  gsap.set(children, {
+    autoAlpha: 0,
+    y: isMobileViewport() ? 14 : 22,
+    scale: 0.98,
+  });
 
   let hasRevealed = false;
   const revealAll = () => {
@@ -303,16 +312,17 @@ export function animateSectionChildrenSlow(
     gsap.to(children, {
       autoAlpha: 1,
       y: 0,
-      duration: 1.05,
-      stagger: 0.16,
-      ease: "power2.out",
+      scale: 1,
+      duration: 1.3,
+      stagger: 0.13,
+      ease: "power3.out",
       clearProps: "transform",
     });
   };
 
   return ScrollTrigger.create({
     trigger: section,
-    start: isMobileViewport() ? "top 64%" : "top 55%",
+    start: isMobileViewport() ? "top 82%" : "top 76%",
     once: true,
     onEnter: revealAll,
     onEnterBack: revealAll,
@@ -358,4 +368,35 @@ export function animateHeroChildrenSlow(
 export function refreshAllScrollTriggers(): void {
   ensureGsapRegistered();
   ScrollTrigger.refresh();
+}
+
+/**
+ * Applies silky scrub-linked floating parallax to decorative ornaments & frames (desktop/tablet).
+ */
+export function animateGentleParallax(
+  selector: string,
+  yTravel = 26
+): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined" || shouldReduceMotion() || isMobileViewport()) {
+    return;
+  }
+
+  document.querySelectorAll(selector).forEach((el) => {
+    const triggerSection = el.closest("section") ?? el;
+    gsap.fromTo(
+      el,
+      { y: -yTravel / 2 },
+      {
+        y: yTravel / 2,
+        ease: "none",
+        scrollTrigger: {
+          trigger: triggerSection,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.35,
+        },
+      }
+    );
+  });
 }

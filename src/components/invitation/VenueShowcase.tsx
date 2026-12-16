@@ -30,15 +30,17 @@ export function VenueShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute top-0 left-0 z-[5]"
       >
-        <div className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]">
-          <Image
-            src="/images/bride-garland.png"
-            alt=""
-            width={384}
-            height={600}
-            sizes="(max-width: 640px) 96px, (max-width: 768px) 145px, 175px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]">
+            <Image
+              src="/images/bride-garland.png"
+              alt=""
+              width={384}
+              height={600}
+              sizes="(max-width: 640px) 96px, (max-width: 768px) 145px, 175px"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -46,18 +48,20 @@ export function VenueShowcase() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute top-0 right-0 z-[5] -scale-x-100"
       >
-        <div
-          className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]"
-          style={{ animationDelay: "-2s" }}
-        >
-          <Image
-            src="/images/bride-garland.png"
-            alt=""
-            width={384}
-            height={600}
-            sizes="(max-width: 640px) 96px, (max-width: 768px) 145px, 175px"
-            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
-          />
+        <div className="js-parallax-down">
+          <div
+            className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]"
+            style={{ animationDelay: "-2s" }}
+          >
+            <Image
+              src="/images/bride-garland.png"
+              alt=""
+              width={384}
+              height={600}
+              sizes="(max-width: 640px) 96px, (max-width: 768px) 145px, 175px"
+              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.2)] select-none"
+            />
+          </div>
         </div>
       </div>
 
