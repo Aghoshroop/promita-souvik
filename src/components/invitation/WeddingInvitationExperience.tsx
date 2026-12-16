@@ -9,7 +9,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import {
   animateFadeIn,
-  animateHeroChildrenSlow,
   animateSectionChildrenSlow,
   refreshAllScrollTriggers,
 } from "@/components/animation/gsap-utils";
@@ -44,7 +43,7 @@ const SECTION_DOTS = [
 
 const AUDIO_START_SECONDS = 30;
 const AUDIO_TARGET_VOLUME = 0.65;
-const AUDIO_FADE_MS = 1800;
+const AUDIO_FADE_MS = 4500;
 
 /**
  * Main interactive Bengali wedding invitation flow:
@@ -76,7 +75,6 @@ export function WeddingInvitationExperience() {
     let ctx: gsap.Context | null = null;
     const rafId = window.requestAnimationFrame(() => {
       ctx = gsap.context(() => {
-        animateHeroChildrenSlow("#hero", ".js-hero-item");
         animateSectionChildrenSlow("#bride");
         animateSectionChildrenSlow("#groom");
         animateSectionChildrenSlow("#families");
@@ -151,11 +149,8 @@ export function WeddingInvitationExperience() {
 
     const step = (now: number) => {
       const progress = Math.min((now - startTime) / durationMs, 1);
-      // Smooth ease-in-out swell during envelope reveal into Hero
-      const eased =
-        progress < 0.5
-          ? 2 * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      // Gentle gradual swell over 4.5s as the envelope opens into the Hero
+      const eased = Math.pow(progress, 2.4);
       try {
         audio.volume = Number((eased * AUDIO_TARGET_VOLUME).toFixed(3));
       } catch {

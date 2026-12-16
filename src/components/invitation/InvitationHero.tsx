@@ -144,19 +144,52 @@ export function InvitationHero({ isActive = true }: InvitationHeroProps) {
         </div>
       </div>
 
-      {/* Center Typography Stack */}
-      <div className="js-hero-content relative z-10 mx-auto flex max-w-3xl flex-col items-center">
-        <BilingualText
-          text={TRANSLATIONS.invitation.hero.invocation}
-          as="p"
-          variant="subheading"
-          className="js-hero-item text-light-gold drop-shadow-xs"
-        />
+      {/* Center Typography Stack: hidden until entering from envelope, then revealed once */}
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
+        <motion.div
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }
+          }
+          animate={
+            isActive
+              ? { opacity: 1, y: 0 }
+              : prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 22 }
+          }
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.9,
+            delay: prefersReducedMotion ? 0 : 0.1,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <BilingualText
+            text={TRANSLATIONS.invitation.hero.invocation}
+            as="p"
+            variant="subheading"
+            className="text-light-gold drop-shadow-xs"
+          />
+        </motion.div>
 
-        <h1
+        <motion.h1
           lang={language}
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }
+          }
+          animate={
+            isActive
+              ? { opacity: 1, y: 0 }
+              : prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 26 }
+          }
+          transition={{
+            duration: prefersReducedMotion ? 0 : 1.05,
+            delay: prefersReducedMotion ? 0 : 0.3,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className={cn(
-            "js-hero-item mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-ivory drop-shadow-[0_4px_18px_rgba(20,8,4,0.55)] sm:gap-x-5",
+            "mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-ivory drop-shadow-[0_4px_18px_rgba(20,8,4,0.55)] sm:gap-x-5",
             language === "bn"
               ? "font-bengali-serif text-4xl font-bold leading-[1.3] sm:text-6xl md:text-7xl"
               : "font-english-serif text-5xl font-semibold leading-[1.1] tracking-wide sm:text-7xl md:text-8xl"
@@ -167,30 +200,80 @@ export function InvitationHero({ isActive = true }: InvitationHeroProps) {
             &amp;
           </span>
           <span>{t(TRANSLATIONS.invitation.hero.groomFirst)}</span>
-        </h1>
+        </motion.h1>
 
-        <BilingualText
-          text={TRANSLATIONS.invitation.hero.subtitle}
-          as="p"
-          variant="body"
-          className="js-hero-item mt-5 max-w-xl text-ivory/90 drop-shadow-xs"
-        />
+        <motion.div
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+          }
+          animate={
+            isActive
+              ? { opacity: 1, y: 0 }
+              : prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 20 }
+          }
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.95,
+            delay: prefersReducedMotion ? 0 : 0.52,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <BilingualText
+            text={TRANSLATIONS.invitation.hero.subtitle}
+            as="p"
+            variant="body"
+            className="mt-5 max-w-xl text-ivory/90 drop-shadow-xs"
+          />
+        </motion.div>
 
-        <div className="js-hero-item mt-6 inline-flex items-center gap-2 rounded-full border border-light-gold/45 bg-dark-brown/35 px-5 py-1.5 backdrop-blur-xs">
+        <motion.div
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+          }
+          animate={
+            isActive
+              ? { opacity: 1, y: 0 }
+              : prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 18 }
+          }
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.9,
+            delay: prefersReducedMotion ? 0 : 0.7,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-light-gold/45 bg-dark-brown/35 px-5 py-1.5 backdrop-blur-xs"
+        >
           <BilingualText
             text={WEDDING_DATA.date}
             as="span"
             variant="caption"
             className="text-light-gold"
           />
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Scroll Down Cue */}
-      <button
+      <motion.button
         type="button"
         onClick={scrollToBride}
-        className="js-hero-item group absolute bottom-7 left-1/2 z-10 flex min-h-[44px] -translate-x-1/2 cursor-pointer flex-col items-center gap-1.5 rounded-full px-4 py-1 text-ivory/85 transition-colors hover:text-light-gold"
+        initial={
+          prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
+        }
+        animate={
+          isActive
+            ? { opacity: 1, y: 0 }
+            : prefersReducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 14 }
+        }
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.85,
+          delay: prefersReducedMotion ? 0 : 0.9,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="group absolute bottom-7 left-1/2 z-10 flex min-h-[44px] -translate-x-1/2 cursor-pointer flex-col items-center gap-1.5 rounded-full px-4 py-1 text-ivory/85 transition-colors hover:text-light-gold"
       >
         <BilingualText
           text={TRANSLATIONS.invitation.hero.scrollHint}
@@ -214,7 +297,7 @@ export function InvitationHero({ isActive = true }: InvitationHeroProps) {
             strokeLinejoin="round"
           />
         </svg>
-      </button>
+      </motion.button>
     </section>
   );
 }
