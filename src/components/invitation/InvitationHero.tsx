@@ -8,6 +8,7 @@ import { WEDDING_DATA } from "@/data/wedding";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import { BilingualText } from "@/components/typography/BilingualText";
+import { PetalShower } from "./PetalShower";
 
 interface InvitationHeroProps {
   isActive?: boolean;
@@ -48,6 +49,9 @@ export function InvitationHero({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(224,188,119,0.16)_0%,transparent_62%)]"
       />
+
+      {/* Celebratory red, maroon, gold & marigold floral petal shower on Hero entry */}
+      <PetalShower isActive={isActive} />
 
       {/* Top-Left Single Golden Diya Lamp: slides in on entry and attaches flush to top-left */}
       <motion.div
