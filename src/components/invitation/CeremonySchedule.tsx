@@ -18,7 +18,7 @@ export function CeremonySchedule() {
   return (
     <section
       id="schedule"
-      className="wedding-texture-overlay relative z-20 overflow-x-clip bg-gradient-to-b from-ivory via-ivory to-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
+      className="wedding-texture-overlay relative z-20 overflow-hidden bg-gradient-to-b from-ivory via-ivory to-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
     >
       {/* Subtle centered mandala watermark behind middle of timeline */}
       <div

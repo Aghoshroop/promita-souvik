@@ -18,24 +18,22 @@ export function BrideShowcase() {
   return (
     <section
       id="bride"
-      className="wedding-texture-overlay relative z-20 flex min-h-[92svh] w-full items-center overflow-x-clip bg-ivory px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-28 md:pb-20 lg:px-8"
+      className="wedding-texture-overlay relative z-20 flex min-h-[92svh] w-full items-center overflow-hidden bg-ivory px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-28 md:pb-20 lg:px-8"
     >
-      {/* Top-left marigold & jasmine garland swag */}
+      {/* Top-left marigold & jasmine garland swag (anchored cleanly without scroll parallax) */}
       <div
         aria-hidden="true"
-        className="js-reveal-item pointer-events-none absolute top-0 left-0 z-[5]"
+        className="pointer-events-none absolute top-0 left-0 z-[5]"
       >
-        <div className="js-parallax-down">
-          <div className="animate-garland-sway w-[108px] sm:w-[155px] md:w-[190px] lg:w-[220px]">
-            <Image
-              src="/images/bride-garland.png"
-              alt=""
-              width={384}
-              height={600}
-              sizes="(max-width: 640px) 108px, (max-width: 768px) 155px, (max-width: 1024px) 190px, 220px"
-              className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.22)] select-none"
-            />
-          </div>
+        <div className="animate-garland-sway w-[108px] sm:w-[155px] md:w-[190px] lg:w-[220px]">
+          <Image
+            src="/images/bride-garland.png"
+            alt=""
+            width={384}
+            height={600}
+            sizes="(max-width: 640px) 108px, (max-width: 768px) 155px, (max-width: 1024px) 190px, 220px"
+            className="h-auto w-full drop-shadow-[0_10px_22px_rgba(52,35,29,0.22)] select-none"
+          />
         </div>
       </div>
 

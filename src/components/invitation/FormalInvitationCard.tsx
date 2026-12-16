@@ -23,7 +23,7 @@ export function FormalInvitationCard() {
   return (
     <section
       id="invitation-letter"
-      className="wedding-texture-overlay relative z-20 flex min-h-[86svh] w-full items-center overflow-x-clip bg-ivory px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-28 md:py-24 lg:px-8"
+      className="wedding-texture-overlay relative z-20 flex min-h-[86svh] w-full items-center overflow-hidden bg-ivory px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-28 md:py-24 lg:px-8"
     >
       {/* Bottom-left & Bottom-right brass kalash & marigold urlis */}
       <div

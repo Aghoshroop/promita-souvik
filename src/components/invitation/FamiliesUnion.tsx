@@ -20,7 +20,7 @@ export function FamiliesUnion() {
   return (
     <section
       id="families"
-      className="wedding-texture-overlay relative z-20 flex min-h-[82svh] w-full items-center overflow-x-clip bg-ivory px-4 py-20 text-dark-brown sm:px-6 lg:px-8"
+      className="wedding-texture-overlay relative z-20 flex min-h-[82svh] w-full items-center overflow-hidden bg-ivory px-4 py-20 text-dark-brown sm:px-6 lg:px-8"
     >
       {/* Left & Right edge decorative mandala watermarks */}
       <div
