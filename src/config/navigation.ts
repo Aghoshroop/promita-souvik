@@ -7,38 +7,37 @@ export interface NavItem {
 }
 
 /**
- * Navigation anchor structure for the Phase 01 design system preview
- * and scalable anchor mapping for upcoming wedding invitation sections.
+ * Navigation anchor structure for the wedding invitation sections.
  */
 export const NAVIGATION_ITEMS: NavItem[] = [
   {
-    id: "overview",
-    href: "#overview",
-    label: { bn: "পরিচিতি", en: "Overview" },
+    id: "hero",
+    href: "#hero",
+    label: { bn: "শুভ সূচনা", en: "Welcome" },
   },
   {
-    id: "palette",
-    href: "#palette",
-    label: { bn: "রঙের বিন্যাস", en: "Palette" },
+    id: "bride",
+    href: "#bride",
+    label: { bn: "কনে পরিচিতি", en: "The Bride" },
   },
   {
-    id: "typography",
-    href: "#typography",
-    label: { bn: "অক্ষরশৈলী", en: "Typography" },
+    id: "groom",
+    href: "#groom",
+    label: { bn: "বর পরিচিতি", en: "The Groom" },
   },
   {
-    id: "ornaments",
-    href: "#ornaments",
-    label: { bn: "আলপনা ও প্রতীক", en: "Ornaments" },
+    id: "families",
+    href: "#families",
+    label: { bn: "দুই পরিবার", en: "Families" },
   },
   {
-    id: "components",
-    href: "#components",
-    label: { bn: "উপাদান", en: "Components" },
+    id: "schedule",
+    href: "#schedule",
+    label: { bn: "অনুষ্ঠান সূচি", en: "Schedule" },
   },
   {
-    id: "surfaces",
-    href: "#surfaces",
-    label: { bn: "পটভূমি নমুনা", en: "Surfaces" },
+    id: "venue",
+    href: "#venue",
+    label: { bn: "বিবাহ বাসর", en: "Venue" },
   },
 ];

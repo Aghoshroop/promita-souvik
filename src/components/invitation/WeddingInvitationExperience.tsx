@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TRANSLATIONS } from "@/data/translations";
@@ -311,17 +310,6 @@ export function WeddingInvitationExperience() {
           >
             {t(TRANSLATIONS.footer.copyright)}
           </p>
-
-          <Link
-            href="/design-system"
-            className="mt-5 inline-flex min-h-[38px] items-center rounded-full border border-light-gold/40 px-4 py-1.5 text-xs text-light-gold/90 transition-colors hover:border-light-gold hover:bg-vermilion/60"
-          >
-            <BilingualText
-              text={TRANSLATIONS.invitation.designSystemLink}
-              as="span"
-              variant="caption"
-            />
-          </Link>
         </div>
       </footer>
       )}
