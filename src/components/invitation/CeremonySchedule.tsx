@@ -25,15 +25,17 @@ export function CeremonySchedule() {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-16"
       >
-        <div className="animate-mandala-slow h-[300px] w-[300px] sm:h-[420px] sm:w-[420px]">
-          <Image
-            src="/images/hero-mandala.png"
-            alt=""
-            width={295}
-            height={295}
-            sizes="(max-width: 640px) 300px, 420px"
-            className="h-full w-full object-contain select-none"
-          />
+        <div className="js-parallax-rotate">
+          <div className="animate-mandala-slow h-[300px] w-[300px] sm:h-[420px] sm:w-[420px]">
+            <Image
+              src="/images/hero-mandala.png"
+              alt=""
+              width={295}
+              height={295}
+              sizes="(max-width: 640px) 300px, 420px"
+              className="h-full w-full object-contain select-none"
+            />
+          </div>
         </div>
       </div>
 
@@ -99,7 +101,7 @@ export function CeremonySchedule() {
           {/* Vertical Spine (left-aligned on mobile, centered on md+) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 bottom-2 left-5 w-px bg-gradient-to-b from-transparent via-antique-gold/75 to-transparent md:left-1/2 md:-translate-x-1/2"
+            className="js-timeline-spine pointer-events-none absolute top-2 bottom-2 left-5 w-px bg-gradient-to-b from-transparent via-antique-gold/75 to-transparent md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-8 md:space-y-10">
@@ -109,6 +111,7 @@ export function CeremonySchedule() {
               return (
                 <div
                   key={ev.id}
+                  data-side={isLeft ? "left" : "right"}
                   className="js-schedule-item relative grid grid-cols-1 items-center md:grid-cols-2 md:gap-10"
                 >
                   {/* Numbered Gold Node Badge */}

@@ -11,17 +11,25 @@ import { BilingualText } from "@/components/typography/BilingualText";
 
 interface InvitationHeroProps {
   isActive?: boolean;
+  onScrollToBride?: () => void;
 }
 
 /**
  * Full-screen heritage Hero section revealed after opening the invitation envelope.
  * Warm bronze-crimson mandap atmosphere with top-left slide-in lanterns & rotating gold mandala.
  */
-export function InvitationHero({ isActive = true }: InvitationHeroProps) {
+export function InvitationHero({
+  isActive = true,
+  onScrollToBride,
+}: InvitationHeroProps) {
   const { language, t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToBride = () => {
+    if (onScrollToBride) {
+      onScrollToBride();
+      return;
+    }
     const el = document.getElementById("bride");
     el?.scrollIntoView({ behavior: "smooth" });
   };
@@ -132,20 +140,22 @@ export function InvitationHero({ isActive = true }: InvitationHeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-35"
       >
-        <div className="animate-mandala-slow relative h-[360px] w-[360px] sm:h-[500px] sm:w-[500px] lg:h-[580px] lg:w-[580px]">
-          <Image
-            src="/images/hero-mandala.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 640px) 360px, (max-width: 1024px) 500px, 580px"
-            className="object-contain drop-shadow-[0_0_24px_rgba(224,188,119,0.25)] select-none"
-          />
+        <div className="js-hero-mandala-parallax">
+          <div className="animate-mandala-slow relative h-[360px] w-[360px] sm:h-[500px] sm:w-[500px] lg:h-[580px] lg:w-[580px]">
+            <Image
+              src="/images/hero-mandala.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 640px) 360px, (max-width: 1024px) 500px, 580px"
+              className="object-contain drop-shadow-[0_0_24px_rgba(224,188,119,0.25)] select-none"
+            />
+          </div>
         </div>
       </div>
 
       {/* Center Typography Stack: hidden until entering from envelope, then revealed once */}
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
+      <div className="js-hero-exit-parallax relative z-10 mx-auto flex max-w-3xl flex-col items-center">
         <motion.div
           initial={
             prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }

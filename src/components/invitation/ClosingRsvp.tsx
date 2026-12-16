@@ -136,7 +136,7 @@ export function ClosingRsvp() {
                 "radial-gradient(circle, rgba(247,240,222,0.22) 0%, rgba(224,188,119,0.14) 48%, transparent 74%)",
             }}
           />
-          <div className="relative z-10 w-[160px] sm:w-[195px] md:w-[215px]">
+          <div className="js-parallax-card relative z-10 w-[160px] sm:w-[195px] md:w-[215px]">
             <Image
               src="/images/rsvp-couple.png"
               alt=""

@@ -91,7 +91,8 @@ export function VenueShowcase() {
         </div>
 
         {/* Split Venue Info + Map Placeholder Card */}
-        <div className="js-reveal-item grid grid-cols-1 overflow-hidden rounded-2xl border border-antique-gold/55 bg-warm-cream/60 shadow-[0_24px_60px_-18px_rgba(52,35,29,0.26)] md:grid-cols-12">
+        <div className="js-reveal-item">
+          <div className="js-parallax-card grid grid-cols-1 overflow-hidden rounded-2xl border border-antique-gold/55 bg-warm-cream/60 shadow-[0_24px_60px_-18px_rgba(52,35,29,0.26)] md:grid-cols-12">
           {/* Left Venue Details */}
           <div className="flex flex-col justify-between p-6 text-left sm:p-8 md:col-span-5">
             <div>
@@ -293,6 +294,7 @@ export function VenueShowcase() {
               </div>
             </a>
           )}
+          </div>
         </div>
       </div>
     </section>

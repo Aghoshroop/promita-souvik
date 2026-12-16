@@ -41,7 +41,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
   background-color: var(--color-ivory);
   color: var(--color-dark-brown);

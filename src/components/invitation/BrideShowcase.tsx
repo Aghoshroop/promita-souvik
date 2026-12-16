@@ -59,12 +59,14 @@ export function BrideShowcase() {
       <div className="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
         {/* Arched Portrait Card */}
         <div className="js-reveal-item js-bride-card md:col-span-5">
-          <ArchedPortraitCard
-            role="bride"
-            title={WEDDING_DATA.couple.bride.fullName}
-            statusText={WEDDING_DATA.couple.bride.photoPlaceholder}
-            src={WEDDING_DATA.couple.bride.photoSrc}
-          />
+          <div className="js-parallax-card">
+            <ArchedPortraitCard
+              role="bride"
+              title={WEDDING_DATA.couple.bride.fullName}
+              statusText={WEDDING_DATA.couple.bride.photoPlaceholder}
+              src={WEDDING_DATA.couple.bride.photoSrc}
+            />
+          </div>
         </div>
 
         {/* Bride Editorial Details */}

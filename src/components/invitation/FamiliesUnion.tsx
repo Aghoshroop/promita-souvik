@@ -28,15 +28,17 @@ export function FamiliesUnion() {
         className="pointer-events-none absolute top-1/2 -left-32 -translate-y-1/2 opacity-22 sm:-left-40 md:-left-44"
       >
         <div className="js-parallax-up">
-          <div className="animate-mandala-slow h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]">
-            <Image
-              src="/images/hero-mandala.png"
-              alt=""
-              width={295}
-              height={295}
-              sizes="400px"
-              className="h-full w-full object-contain select-none"
-            />
+          <div className="js-parallax-rotate">
+            <div className="animate-mandala-slow h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]">
+              <Image
+                src="/images/hero-mandala.png"
+                alt=""
+                width={295}
+                height={295}
+                sizes="400px"
+                className="h-full w-full object-contain select-none"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -46,18 +48,20 @@ export function FamiliesUnion() {
         className="pointer-events-none absolute top-1/2 -right-32 -translate-y-1/2 opacity-22 sm:-right-40 md:-right-44"
       >
         <div className="js-parallax-down">
-          <div
-            className="animate-mandala-slow h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]"
-            style={{ animationDirection: "reverse" }}
-          >
-            <Image
-              src="/images/hero-mandala.png"
-              alt=""
-              width={295}
-              height={295}
-              sizes="400px"
-              className="h-full w-full object-contain select-none"
-            />
+          <div className="js-parallax-rotate">
+            <div
+              className="animate-mandala-slow h-[260px] w-[260px] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]"
+              style={{ animationDirection: "reverse" }}
+            >
+              <Image
+                src="/images/hero-mandala.png"
+                alt=""
+                width={295}
+                height={295}
+                sizes="400px"
+                className="h-full w-full object-contain select-none"
+              />
+            </div>
           </div>
         </div>
       </div>

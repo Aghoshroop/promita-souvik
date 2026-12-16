@@ -109,12 +109,14 @@ export function GroomShowcase() {
 
         {/* Arched Portrait Card (right on desktop, top on mobile) */}
         <div className="js-reveal-item js-groom-card order-1 md:order-2 md:col-span-5">
-          <ArchedPortraitCard
-            role="groom"
-            title={WEDDING_DATA.couple.groom.fullName}
-            statusText={WEDDING_DATA.couple.groom.photoPlaceholder}
-            src={WEDDING_DATA.couple.groom.photoSrc}
-          />
+          <div className="js-parallax-card">
+            <ArchedPortraitCard
+              role="groom"
+              title={WEDDING_DATA.couple.groom.fullName}
+              statusText={WEDDING_DATA.couple.groom.photoPlaceholder}
+              src={WEDDING_DATA.couple.groom.photoSrc}
+            />
+          </div>
         </div>
       </div>
     </section>

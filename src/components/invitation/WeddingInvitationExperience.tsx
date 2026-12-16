@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { SITE_CONFIG } from "@/config/site-config";
 import { TRANSLATIONS } from "@/data/translations";
@@ -9,10 +11,14 @@ import { WEDDING_DATA } from "@/data/wedding";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import {
-  animateFadeIn,
   animateGentleParallax,
+  animateHeroScrollDepth,
+  animateScheduleCards,
+  animateScrubRotate,
   animateSectionChildrenSlow,
+  animateTimelineSpine,
   refreshAllScrollTriggers,
+  shouldReduceMotion,
 } from "@/components/animation/gsap-utils";
 import { OrnamentalDivider } from "@/components/decorative/OrnamentalDivider";
 import { LotusMotif } from "@/components/decorative/SacredMotifs";
@@ -62,6 +68,7 @@ export function WeddingInvitationExperience() {
   const mainRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeRafRef = useRef<number | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -78,39 +85,71 @@ export function WeddingInvitationExperience() {
     };
   }, []);
 
+  // Silky Lenis inertial smooth scrolling + GSAP ScrollTrigger sync
+  useEffect(() => {
+    if (!isEnvelopeOpen || shouldReduceMotion()) return;
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.1,
+    });
+    lenisRef.current = lenis;
+
+    const onLenisScroll = () => ScrollTrigger.update();
+    lenis.on("scroll", onLenisScroll);
+
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      lenis.off("scroll", onLenisScroll);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [isEnvelopeOpen]);
+
   // Trigger GSAP scroll animations only after envelope opens and each section reaches front viewport
   useEffect(() => {
     if (!isEnvelopeOpen) return;
 
     let ctx: gsap.Context | null = null;
+    let refreshTimerEarly: number | null = null;
+    let refreshTimerLate: number | null = null;
+
     const rafId = window.requestAnimationFrame(() => {
       ctx = gsap.context(() => {
+        animateHeroScrollDepth("#hero");
         animateSectionChildrenSlow("#bride");
         animateSectionChildrenSlow("#groom");
         animateSectionChildrenSlow("#families");
         animateSectionChildrenSlow("#wedding-day");
         animateSectionChildrenSlow("#invitation-letter");
         animateSectionChildrenSlow("#schedule");
-
-        document.querySelectorAll(".js-schedule-item").forEach((item) => {
-          animateFadeIn(item, {
-            trigger: item,
-            start: "top 82%",
-            duration: 1.25,
-            y: 22,
-          });
-        });
-
+        animateTimelineSpine(".js-timeline-spine");
+        animateScheduleCards(".js-schedule-item");
         animateSectionChildrenSlow("#venue");
         animateSectionChildrenSlow("#rsvp");
-        animateGentleParallax(".js-parallax-up", -28);
-        animateGentleParallax(".js-parallax-down", 28);
+        animateGentleParallax(".js-parallax-up", -76);
+        animateGentleParallax(".js-parallax-down", 76);
+        animateGentleParallax(".js-parallax-card", -40);
+        animateScrubRotate(".js-parallax-rotate", 34);
         refreshAllScrollTriggers();
       }, mainRef);
+
+      refreshTimerEarly = window.setTimeout(() => refreshAllScrollTriggers(), 350);
+      refreshTimerLate = window.setTimeout(() => refreshAllScrollTriggers(), 1100);
     });
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (refreshTimerEarly !== null) window.clearTimeout(refreshTimerEarly);
+      if (refreshTimerLate !== null) window.clearTimeout(refreshTimerLate);
       ctx?.revert();
     };
   }, [isEnvelopeOpen]);
@@ -259,6 +298,16 @@ export function WeddingInvitationExperience() {
                 href={`#${dot.id}`}
                 aria-label={t(dot.label)}
                 title={t(dot.label)}
+                onClick={(e) => {
+                  const target = document.getElementById(dot.id);
+                  if (!target) return;
+                  e.preventDefault();
+                  if (lenisRef.current) {
+                    lenisRef.current.scrollTo(target, { duration: 1.4 });
+                  } else {
+                    target.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
                 className="group flex h-5 w-5 items-center justify-center"
               >
                 <span
@@ -276,7 +325,18 @@ export function WeddingInvitationExperience() {
       )}
 
       <main>
-        <InvitationHero isActive={isEnvelopeOpen} />
+        <InvitationHero
+          isActive={isEnvelopeOpen}
+          onScrollToBride={() => {
+            const el = document.getElementById("bride");
+            if (!el) return;
+            if (lenisRef.current) {
+              lenisRef.current.scrollTo(el, { duration: 1.5 });
+            } else {
+              el.scrollIntoView({ behavior: "smooth" });
+            }
+          }}
+        />
         {isEnvelopeOpen && (
           <>
             <BrideShowcase />

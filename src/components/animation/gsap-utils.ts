@@ -301,8 +301,8 @@ export function animateSectionChildrenSlow(
 
   gsap.set(children, {
     autoAlpha: 0,
-    y: isMobileViewport() ? 14 : 22,
-    scale: 0.98,
+    y: isMobileViewport() ? 26 : 42,
+    scale: 0.94,
   });
 
   let hasRevealed = false;
@@ -313,8 +313,8 @@ export function animateSectionChildrenSlow(
       autoAlpha: 1,
       y: 0,
       scale: 1,
-      duration: 1.3,
-      stagger: 0.13,
+      duration: 1.25,
+      stagger: 0.12,
       ease: "power3.out",
       clearProps: "transform",
     });
@@ -322,7 +322,7 @@ export function animateSectionChildrenSlow(
 
   return ScrollTrigger.create({
     trigger: section,
-    start: isMobileViewport() ? "top 82%" : "top 76%",
+    start: isMobileViewport() ? "top 86%" : "top 82%",
     once: true,
     onEnter: revealAll,
     onEnterBack: revealAll,
@@ -371,30 +371,195 @@ export function refreshAllScrollTriggers(): void {
 }
 
 /**
- * Applies silky scrub-linked floating parallax to decorative ornaments & frames (desktop/tablet).
+ * Applies silky scrub-linked floating parallax to decorative ornaments & focal frames on all screen sizes.
  */
 export function animateGentleParallax(
   selector: string,
-  yTravel = 26
+  yTravel = 68
 ): void {
   ensureGsapRegistered();
-  if (typeof document === "undefined" || shouldReduceMotion() || isMobileViewport()) {
+  if (typeof document === "undefined" || shouldReduceMotion()) {
     return;
   }
+
+  const effectiveTravel = isMobileViewport() ? Math.round(yTravel * 0.56) : yTravel;
 
   document.querySelectorAll(selector).forEach((el) => {
     const triggerSection = el.closest("section") ?? el;
     gsap.fromTo(
       el,
-      { y: -yTravel / 2 },
+      { y: -effectiveTravel / 2 },
       {
-        y: yTravel / 2,
+        y: effectiveTravel / 2,
         ease: "none",
         scrollTrigger: {
           trigger: triggerSection,
           start: "top bottom",
           end: "bottom top",
-          scrub: 1.35,
+          scrub: 1.05,
+        },
+      }
+    );
+  });
+}
+
+/**
+ * Adds a smooth scroll-scrubbed rotation to mandala layers on scroll.
+ */
+export function animateScrubRotate(
+  selector: string,
+  degrees = 32
+): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined" || shouldReduceMotion()) {
+    return;
+  }
+
+  document.querySelectorAll(selector).forEach((el, idx) => {
+    const triggerSection = el.closest("section") ?? el;
+    const dir = idx % 2 === 0 ? 1 : -1;
+    gsap.fromTo(
+      el,
+      { rotation: -degrees * 0.5 * dir },
+      {
+        rotation: degrees * 0.5 * dir,
+        ease: "none",
+        scrollTrigger: {
+          trigger: triggerSection,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.2,
+        },
+      }
+    );
+  });
+}
+
+/**
+ * Adds layered scroll-exit depth to the Hero section as the visitor scrolls toward Bride Showcase.
+ */
+export function animateHeroScrollDepth(sectionSelector = "#hero"): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined" || shouldReduceMotion()) {
+    return;
+  }
+
+  const hero = document.querySelector(sectionSelector);
+  if (!hero) return;
+
+  const centerEl = hero.querySelector(".js-hero-exit-parallax");
+  if (centerEl) {
+    gsap.fromTo(
+      centerEl,
+      { y: 0, autoAlpha: 1 },
+      {
+        y: isMobileViewport() ? -42 : -76,
+        autoAlpha: 0.18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.9,
+        },
+      }
+    );
+  }
+
+  const mandalaEl = hero.querySelector(".js-hero-mandala-parallax");
+  if (mandalaEl) {
+    gsap.fromTo(
+      mandalaEl,
+      { y: 0, scale: 1 },
+      {
+        y: isMobileViewport() ? -46 : -88,
+        scale: 1.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.1,
+        },
+      }
+    );
+  }
+}
+
+/**
+ * Scrubs the Ceremony Schedule vertical gold thread downward with scroll.
+ */
+export function animateTimelineSpine(selector = ".js-timeline-spine"): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined") return;
+
+  const spine = document.querySelector(selector);
+  if (!spine) return;
+
+  if (shouldReduceMotion()) {
+    gsap.set(spine, { scaleY: 1 });
+    return;
+  }
+
+  const section = spine.closest("section") ?? spine;
+  gsap.fromTo(
+    spine,
+    { scaleY: 0.06, transformOrigin: "top center" },
+    {
+      scaleY: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: section,
+        start: "top 68%",
+        end: "bottom 78%",
+        scrub: 0.9,
+      },
+    }
+  );
+}
+
+/**
+ * Reveals Ceremony Schedule rows cleanly as each card reaches the screen.
+ */
+export function animateScheduleCards(selector = ".js-schedule-item"): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined") return;
+
+  const items = document.querySelectorAll(selector);
+  if (items.length === 0) return;
+
+  if (shouldReduceMotion()) {
+    gsap.set(items, { autoAlpha: 1, x: 0, y: 0, scale: 1 });
+    return;
+  }
+
+  const mobile = isMobileViewport();
+
+  items.forEach((item) => {
+    const sideAttr = item.getAttribute("data-side");
+    const startX =
+      mobile || !sideAttr ? 0 : sideAttr === "left" ? -28 : 28;
+
+    gsap.fromTo(
+      item,
+      {
+        autoAlpha: 0,
+        x: startX,
+        y: mobile ? 28 : 36,
+        scale: 0.95,
+      },
+      {
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        duration: 1.15,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: item,
+          start: mobile ? "top 88%" : "top 85%",
+          once: true,
         },
       }
     );

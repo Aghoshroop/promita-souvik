@@ -30,7 +30,7 @@ export function FormalInvitationCard() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute bottom-2 left-2 z-[5] sm:bottom-4 sm:left-6 lg:left-12"
       >
-        <div className="w-[82px] sm:w-[120px] md:w-[140px]">
+        <div className="js-parallax-up w-[82px] sm:w-[120px] md:w-[140px]">
           <Image
             src="/images/bride-urli.png"
             alt=""
@@ -46,7 +46,7 @@ export function FormalInvitationCard() {
         aria-hidden="true"
         className="js-reveal-item pointer-events-none absolute right-2 bottom-2 z-[5] sm:right-6 sm:bottom-4 lg:right-12"
       >
-        <div className="w-[82px] sm:w-[120px] md:w-[140px]">
+        <div className="js-parallax-up w-[82px] sm:w-[120px] md:w-[140px]">
           <Image
             src="/images/bride-urli.png"
             alt=""
