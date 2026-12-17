@@ -70,7 +70,7 @@ export const SITE_CONFIG = {
         | null,
       embedUrl: null as string | null,
     },
-    otherEventsStatus: "pending" as const,
+    otherEventsStatus: "confirmed" as const,
     familyInfoStatus: "ready" as const,
   },
   i18n: {

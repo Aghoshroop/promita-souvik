@@ -14,8 +14,8 @@ export interface WeddingEventItem {
 
 /**
  * Centralized ceremony schedule.
- * Primary wedding ceremony (29 January 2027 / 14 Magh 1433, 7:00 PM at Prabhasini Banquet) is confirmed;
- * pre/post ceremony timings remain pending until supplied.
+ * Aiburo Bhaat (28 Jan), Gaye Holud (29 Jan, 8:00 AM), Shubho Bibaho (29 Jan, 7:00 PM),
+ * and Bou Bhaat / Reception (31 Jan) are confirmed.
  */
 export const WEDDING_EVENTS: WeddingEventItem[] = [
   {
@@ -30,12 +30,12 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       en: "Traditional Pre-Wedding Feast",
     },
     date: {
-      bn: "তারিখ — নির্ধারিত হবে",
-      en: "Date — Pending",
+      bn: "২৮ জানুয়ারি, ২০২৭",
+      en: "28 January 2027",
     },
     time: {
-      bn: "সময় — নির্ধারিত হবে",
-      en: "Time — Pending",
+      bn: "বৃহস্পতিবার",
+      en: "Thursday",
     },
     venue: {
       bn: "স্থান — নির্ধারিত হবে",
@@ -45,7 +45,7 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       bn: "বিবাহের পূর্বে প্রিয়জনদের স্নেহ, আশীর্বাদ ও হাসি-আনন্দে ভরপুর ঐতিহ্যবাহী মধ্যাহ্নভোজ।",
       en: "A warm pre-wedding traditional meal celebrated with family blessings, laughter, and timeless rituals.",
     },
-    status: "pending",
+    status: "confirmed",
   },
   {
     id: "gaye-holud",
@@ -59,12 +59,12 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       en: "Turmeric Blessing Ceremony",
     },
     date: {
-      bn: "তারিখ — নির্ধারিত হবে",
-      en: "Date — Pending",
+      bn: "২৯ জানুয়ারি, ২০২৭ (১৪ই মাঘ)",
+      en: "29 January 2027 (14 Magh)",
     },
     time: {
-      bn: "সময় — নির্ধারিত হবে",
-      en: "Time — Pending",
+      bn: "সকাল ৮:০০ ঘটিকায়",
+      en: "8:00 AM",
     },
     venue: {
       bn: "স্থান — নির্ধারিত হবে",
@@ -74,7 +74,7 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       bn: "সোনা হলুদ, কাঁচা ফুলের গয়না, শঙ্খধ্বনি ও উলুধ্বনিতে মুখরিত এক মাঙ্গলিক সকাল।",
       en: "An auspicious morning filled with sacred turmeric blessings, marigold blooms, and conch calls.",
     },
-    status: "pending",
+    status: "confirmed",
   },
   {
     id: "shubho-bibaho",
@@ -117,12 +117,12 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       en: "Wedding Reception",
     },
     date: {
-      bn: "তারিখ — নির্ধারিত হবে",
-      en: "Date — Pending",
+      bn: "৩১ জানুয়ারি, ২০২৭",
+      en: "31 January 2027",
     },
     time: {
-      bn: "সময় — নির্ধারিত হবে",
-      en: "Time — Pending",
+      bn: "রবিবার",
+      en: "Sunday",
     },
     venue: {
       bn: "স্থান — নির্ধারিত হবে",
@@ -132,6 +132,6 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       bn: "নববধূ বরণ ও পরিবার-পরিজন, বন্ধুবান্ধব সকলের সাথে আনন্দঘন প্রীতিসম্মিলন।",
       en: "Warmly welcoming the bride and celebrating together with family and dear friends.",
     },
-    status: "pending",
+    status: "confirmed",
   },
 ];
