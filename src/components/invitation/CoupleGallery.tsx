@@ -70,11 +70,11 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
   const { language, t } = useLanguage();
 
   return (
-    <div className="relative mx-auto w-full max-w-6xl pt-6 lg:pt-10">
-      {/* Desktop Diagonal Curved Golden Twine Wire */}
-      <div className="js-reveal-item pointer-events-none absolute top-2 left-0 z-10 hidden h-[108px] w-full lg:block">
+    <div className="relative mx-auto w-full max-w-6xl pt-6 lg:pt-6">
+      {/* Desktop Curved Golden Rope passing right behind clothespin coils */}
+      <div className="js-reveal-item pointer-events-none absolute top-0 left-0 z-10 hidden h-[100px] w-full lg:block">
         <svg
-          viewBox="0 0 1000 108"
+          viewBox="0 0 1000 100"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="h-full w-full"
@@ -83,15 +83,23 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
             d={wirePath}
             fill="none"
             stroke="#B48740"
-            strokeOpacity="0.86"
-            strokeWidth="2.1"
+            strokeOpacity="0.9"
+            strokeWidth="2.4"
+          />
+          <path
+            d={wirePath}
+            fill="none"
+            stroke="#593B19"
+            strokeOpacity="0.22"
+            strokeWidth="4.2"
+            strokeDasharray="6 6"
           />
         </svg>
       </div>
 
       {/* 4 Columns on Desktop, 2 Columns on Tablet, 1 Column Cascade on Mobile */}
-      <div className="relative z-10 grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4 lg:items-start lg:gap-6">
-        {items.map((item) => (
+      <div className="relative z-10 grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4 lg:items-start lg:gap-6">
+        {items.map((item, idx) => (
           <div
             key={item.id}
             className={cn(
@@ -99,25 +107,39 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
               item.desktopOffsetClass
             )}
           >
-            {/* Hanging drop cord above clothespin on mobile/tablet & continuous anchor */}
-            <div
+            {/* Mobile & tablet curved rope loop above clothespin */}
+            <svg
+              viewBox="0 0 140 28"
               aria-hidden="true"
-              className="mb-[-14px] h-7 w-px bg-gradient-to-b from-transparent via-antique-gold to-[#9B7542] lg:h-4"
-            />
+              className="pointer-events-none mb-[-12px] h-7 w-32 lg:hidden"
+            >
+              <path
+                d="M 4,3 Q 70,25 136,3"
+                fill="none"
+                stroke="#B48740"
+                strokeOpacity="0.88"
+                strokeWidth="2.1"
+              />
+            </svg>
 
-            {/* Floating scrub wrapper driven smoothly by GSAP ScrollTrigger */}
+            {/* Left-Right Pendulum Swing driven by GSAP ScrollTrigger */}
             <div className="js-polaroid-float w-full">
-              {/* Tilted Polaroid with hover straightening */}
+              {/* Gentle ambient left-right breeze swing */}
               <div
-                className={cn(
-                  "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
-                  item.tiltClass
-                )}
+                className="animate-pendulum-sway w-full"
+                style={{ animationDelay: `${-(idx * 1.15)}s` }}
               >
-                {/* Wooden Clothespin clipped to top edge */}
-                <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
-                  <WoodenClothespin />
-                </div>
+                {/* Tilted Polaroid with hover straighten */}
+                <div
+                  className={cn(
+                    "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
+                    item.tiltClass
+                  )}
+                >
+                  {/* Wooden Clothespin clipped cleanly right onto the curved rope */}
+                  <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
+                    <WoodenClothespin />
+                  </div>
 
                 {/* Classic White Polaroid Mat Frame */}
                 <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-3 pb-4 shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5">
@@ -198,6 +220,7 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
                     </p>
                   </figcaption>
                 </figure>
+                </div>
               </div>
             </div>
           </div>
@@ -285,15 +308,15 @@ export function CoupleGallery() {
           </div>
         </div>
 
-        {/* Two Hanging Gallery Rows (8 Polaroids total) */}
+        {/* Two Curved Rope Hanging Rows (8 Polaroids total) */}
         <div className="space-y-16 lg:space-y-20">
           <GalleryRow
             items={firstRow}
-            wirePath="M -20,89 Q 500,48 1020,11"
+            wirePath="M -10,12 Q 500,84 1010,12"
           />
           <GalleryRow
             items={secondRow}
-            wirePath="M -20,11 Q 500,48 1020,89"
+            wirePath="M -10,12 Q 500,84 1010,12"
           />
         </div>
       </div>

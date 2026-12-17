@@ -138,6 +138,16 @@ body {
   animation: wedding-spin-slow 64s linear infinite;
 }
 
+@keyframes wedding-pendulum-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
 .animate-aurora-glow {
   animation: wedding-aurora-drift 12s ease-in-out infinite;
 }
@@ -151,6 +161,11 @@ body {
   animation: wedding-sway-gentle 4.5s ease-in-out infinite;
 }
 
+.animate-pendulum-sway {
+  transform-origin: 50% -10px;
+  animation: wedding-pendulum-sway 5.6s ease-in-out infinite;
+}
+
 /* Disable motion on reduced-motion preference and keep mobile lightweight */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -160,7 +175,8 @@ body {
   .animate-mandala-slow,
   .animate-aurora-glow,
   .animate-diya-flame,
-  .animate-garland-sway {
+  .animate-garland-sway,
+  .animate-pendulum-sway {
     animation: none !important;
   }
 }

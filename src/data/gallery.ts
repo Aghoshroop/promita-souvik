@@ -34,7 +34,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 1",
     },
     tiltClass: "-rotate-2 lg:-rotate-[2.5deg]",
-    desktopOffsetClass: "lg:mt-14",
+    desktopOffsetClass: "lg:mt-[14px]",
   },
   {
     id: "moment-2",
@@ -53,7 +53,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 2",
     },
     tiltClass: "rotate-1.5 lg:rotate-[1.8deg]",
-    desktopOffsetClass: "lg:mt-9",
+    desktopOffsetClass: "lg:mt-[32px]",
   },
   {
     id: "moment-3",
@@ -72,7 +72,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 3",
     },
     tiltClass: "-rotate-1.5 lg:-rotate-[1.6deg]",
-    desktopOffsetClass: "lg:mt-4",
+    desktopOffsetClass: "lg:mt-[32px]",
   },
   {
     id: "moment-4",
@@ -91,7 +91,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 4",
     },
     tiltClass: "rotate-2 lg:rotate-[2.2deg]",
-    desktopOffsetClass: "lg:mt-0",
+    desktopOffsetClass: "lg:mt-[14px]",
   },
   {
     id: "moment-5",
@@ -110,7 +110,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 5",
     },
     tiltClass: "rotate-1.5 lg:rotate-[2deg]",
-    desktopOffsetClass: "lg:mt-0",
+    desktopOffsetClass: "lg:mt-[14px]",
   },
   {
     id: "moment-6",
@@ -129,7 +129,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 6",
     },
     tiltClass: "-rotate-2 lg:-rotate-[2.2deg]",
-    desktopOffsetClass: "lg:mt-4",
+    desktopOffsetClass: "lg:mt-[32px]",
   },
   {
     id: "moment-7",
@@ -148,7 +148,7 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 7",
     },
     tiltClass: "rotate-1.5 lg:rotate-[1.6deg]",
-    desktopOffsetClass: "lg:mt-9",
+    desktopOffsetClass: "lg:mt-[32px]",
   },
   {
     id: "moment-8",
@@ -167,6 +167,6 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       en: "Promita and Souvik couple moment 8",
     },
     tiltClass: "-rotate-1.5 lg:-rotate-[2deg]",
-    desktopOffsetClass: "lg:mt-14",
+    desktopOffsetClass: "lg:mt-[14px]",
   },
 ];

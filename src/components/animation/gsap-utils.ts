@@ -567,7 +567,8 @@ export function animateScheduleCards(selector = ".js-schedule-item"): void {
 }
 
 /**
- * Gives hanging Polaroid photo frames staggered scroll-linked vertical float and gentle breeze sway.
+ * Gives hanging Polaroid photo frames left-right pendulum swing driven by scroll
+ * around their clothespin pivot on the curved rope (no vertical bobbing).
  */
 export function animateFloatingPolaroids(selector = ".js-polaroid-float"): void {
   ensureGsapRegistered();
@@ -576,30 +577,27 @@ export function animateFloatingPolaroids(selector = ".js-polaroid-float"): void 
   }
 
   const mobile = isMobileViewport();
-  const yAmplitude = mobile ? 26 : 38;
-  const tiltAmplitude = mobile ? 2.4 : 3.2;
+  const swingDeg = mobile ? 4.8 : 6.4;
 
   document.querySelectorAll(selector).forEach((el, idx) => {
     const triggerSection = el.closest("section") ?? el;
     const dir = idx % 2 === 0 ? 1 : -1;
-    const speedFactor = 0.8 + (idx % 3) * 0.25;
+    const amplitude = swingDeg * (0.85 + (idx % 3) * 0.14);
 
     gsap.fromTo(
       el,
       {
-        y: -yAmplitude * dir * speedFactor,
-        rotation: -tiltAmplitude * dir,
+        rotation: -amplitude * dir,
       },
       {
-        y: yAmplitude * dir * speedFactor,
-        rotation: tiltAmplitude * dir,
+        rotation: amplitude * dir,
         ease: "none",
-        transformOrigin: "50% 0%",
+        transformOrigin: "50% -10px",
         scrollTrigger: {
           trigger: triggerSection,
           start: "top bottom",
           end: "bottom top",
-          scrub: 1.15,
+          scrub: 1.0,
         },
       }
     );
