@@ -97,13 +97,13 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
         </svg>
       </div>
 
-      {/* 4 Columns on Desktop, 2 Columns on Tablet, 1 Column Cascade on Mobile */}
-      <div className="relative z-10 grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4 lg:items-start lg:gap-6">
+      {/* 4 Columns on Desktop, 2 Columns on Mobile & Tablet */}
+      <div className="relative z-10 grid grid-cols-2 justify-items-center gap-x-3.5 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-4 lg:items-start lg:gap-6">
         {items.map((item, idx) => (
           <div
             key={item.id}
             className={cn(
-              "js-reveal-item relative flex w-[min(78vw,270px)] flex-col items-center sm:w-full",
+              "js-reveal-item relative flex w-full max-w-[260px] flex-col items-center sm:max-w-none",
               item.desktopOffsetClass
             )}
           >
@@ -111,7 +111,7 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
             <svg
               viewBox="0 0 140 28"
               aria-hidden="true"
-              className="pointer-events-none mb-[-12px] h-7 w-32 lg:hidden"
+              className="pointer-events-none mb-[-11px] h-5 w-24 sm:mb-[-12px] sm:h-7 sm:w-32 lg:hidden"
             >
               <path
                 d="M 4,3 Q 70,25 136,3"
@@ -137,19 +137,19 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
                   )}
                 >
                   {/* Wooden Clothespin clipped cleanly right onto the curved rope */}
-                  <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
+                  <div className="absolute -top-6 left-1/2 z-20 -translate-x-1/2 scale-[0.78] sm:-top-7 sm:scale-100">
                     <WoodenClothespin />
                   </div>
 
                 {/* Classic White Polaroid Mat Frame */}
-                <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-3 pb-4 shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5">
+                <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-2 pb-3 shadow-[0_18px_36px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5 sm:shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)]">
                   <div className="relative aspect-[4/4.65] w-full overflow-hidden rounded-[2px] bg-gradient-to-br from-[#7B1E19] via-[#5F1512] to-[#3B0B09]">
                     {item.photoSrc ? (
                       <Image
                         src={item.photoSrc}
                         alt={t(item.alt)}
                         fill
-                        sizes="(max-width: 640px) 270px, (max-width: 1024px) 280px, 260px"
+                        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 280px, 260px"
                         className={cn(
                           "object-cover transition-transform duration-700 ease-out group-hover:scale-105",
                           item.objectPositionClass ?? "object-center"
@@ -198,11 +198,11 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
                   </div>
 
                   {/* Polaroid Caption Strip */}
-                  <figcaption className="mt-3 text-center">
+                  <figcaption className="mt-2 text-center sm:mt-3">
                     <p
                       lang={language}
                       className={cn(
-                        "text-sm font-semibold text-dark-brown",
+                        "text-xs font-semibold text-dark-brown sm:text-sm",
                         language === "bn"
                           ? "font-bengali-serif"
                           : "font-english-serif"
@@ -213,7 +213,7 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
                     <p
                       lang={language}
                       className={cn(
-                        "mt-0.5 text-[11px] italic text-text-brown/80",
+                        "mt-0.5 text-[10px] italic text-text-brown/80 sm:text-[11px]",
                         language === "bn"
                           ? "font-bengali-sans not-italic"
                           : "font-english-serif"
@@ -312,7 +312,7 @@ export function CoupleGallery() {
         </div>
 
         {/* Two Curved Rope Hanging Rows (8 Polaroids total) */}
-        <div className="space-y-16 lg:space-y-20">
+        <div className="space-y-11 sm:space-y-14 lg:space-y-20">
           <GalleryRow
             items={firstRow}
             wirePath="M -10,12 Q 500,84 1010,12"
