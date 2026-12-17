@@ -81,10 +81,7 @@ export function ArchedPortraitCard({
                 alt={alt ?? t(title)}
                 fill
                 sizes="(max-width: 640px) 270px, 310px"
-                className={cn(
-                  "object-cover",
-                  role === "groom" ? "object-[50%_52%]" : "object-[50%_18%]"
-                )}
+                className="object-cover object-[50%_18%]"
               />
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-warm-cream/60 via-ivory to-warm-cream/80 px-4 py-6 text-center">
