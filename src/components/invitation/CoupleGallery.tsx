@@ -68,10 +68,11 @@ interface GalleryRowProps {
 
 function GalleryRow({ items, wirePath }: GalleryRowProps) {
   const { language, t } = useLanguage();
+  const pairs = [items.slice(0, 2), items.slice(2, 4)];
 
   return (
-    <div className="relative mx-auto w-full max-w-6xl pt-6 lg:pt-6">
-      {/* Desktop Curved Golden Rope passing right behind clothespin coils */}
+    <div className="relative mx-auto w-full max-w-6xl lg:pt-6">
+      {/* Desktop Curved Golden Rope spanning all 4 columns */}
       <div className="js-reveal-item pointer-events-none absolute top-0 left-0 z-10 hidden h-[100px] w-full lg:block">
         <svg
           viewBox="0 0 1000 100"
@@ -97,134 +98,160 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
         </svg>
       </div>
 
-      {/* 4 Columns on Desktop, 2 Columns on Mobile & Tablet */}
-      <div className="relative z-10 grid grid-cols-2 justify-items-center gap-x-3.5 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-4 lg:items-start lg:gap-6">
-        {items.map((item, idx) => (
+      {/* Mobile/Tablet: pairs of 2 sharing 1 curved rope per row. Desktop: flattened 4-column grid via lg:contents */}
+      <div className="relative z-10 space-y-10 sm:space-y-12 lg:grid lg:grid-cols-4 lg:items-start lg:gap-6 lg:space-y-0">
+        {pairs.map((pair, pairIdx) => (
           <div
-            key={item.id}
-            className={cn(
-              "js-reveal-item relative flex w-full max-w-[260px] flex-col items-center sm:max-w-none",
-              item.desktopOffsetClass
-            )}
+            key={pair[0]?.id ?? pairIdx}
+            className="relative pt-5 sm:pt-6 lg:contents"
           >
-            {/* Mobile & tablet curved rope loop above clothespin */}
-            <svg
-              viewBox="0 0 140 28"
-              aria-hidden="true"
-              className="pointer-events-none mb-[-11px] h-5 w-24 sm:mb-[-12px] sm:h-7 sm:w-32 lg:hidden"
-            >
-              <path
-                d="M 4,3 Q 70,25 136,3"
-                fill="none"
-                stroke="#B48740"
-                strokeOpacity="0.88"
-                strokeWidth="2.1"
-              />
-            </svg>
-
-            {/* Left-Right Pendulum Swing driven by GSAP ScrollTrigger */}
-            <div className="js-polaroid-float w-full">
-              {/* Gentle ambient left-right breeze swing */}
-              <div
-                className="animate-pendulum-sway w-full"
-                style={{ animationDelay: `${-(idx * 1.15)}s` }}
+            {/* Mobile & Tablet Shared Curved Golden Rope spanning 2 images per row */}
+            <div className="js-reveal-item pointer-events-none absolute top-0 left-0 z-10 h-[68px] w-full lg:hidden">
+              <svg
+                viewBox="0 0 600 68"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="h-full w-full"
               >
-                {/* Tilted Polaroid with hover straighten */}
-                <div
-                  className={cn(
-                    "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
-                    item.tiltClass
-                  )}
-                >
-                  {/* Wooden Clothespin clipped cleanly right onto the curved rope */}
-                  <div className="absolute -top-6 left-1/2 z-20 -translate-x-1/2 scale-[0.78] sm:-top-7 sm:scale-100">
-                    <WoodenClothespin />
-                  </div>
+                <path
+                  d="M -10,12 Q 300,60 610,12"
+                  fill="none"
+                  stroke="#B48740"
+                  strokeOpacity="0.9"
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M -10,12 Q 300,60 610,12"
+                  fill="none"
+                  stroke="#593B19"
+                  strokeOpacity="0.2"
+                  strokeWidth="3.8"
+                  strokeDasharray="5 5"
+                />
+              </svg>
+            </div>
 
-                {/* Classic White Polaroid Mat Frame */}
-                <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-2 pb-3 shadow-[0_18px_36px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5 sm:shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)]">
-                  <div className="relative aspect-[4/4.65] w-full overflow-hidden rounded-[2px] bg-gradient-to-br from-[#7B1E19] via-[#5F1512] to-[#3B0B09]">
-                    {item.photoSrc ? (
-                      <Image
-                        src={item.photoSrc}
-                        alt={t(item.alt)}
-                        fill
-                        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 280px, 260px"
-                        className={cn(
-                          "object-cover transition-transform duration-700 ease-out group-hover:scale-105",
-                          item.objectPositionClass ?? "object-center"
-                        )}
-                      />
-                    ) : (
-                      <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center text-ivory">
+            <div className="relative z-10 grid grid-cols-2 justify-items-center gap-x-3.5 sm:gap-x-7 lg:contents">
+              {pair.map((item, inPairIdx) => {
+                const idx = pairIdx * 2 + inPairIdx;
+                return (
+                  <div
+                    key={item.id}
+                    className={cn(
+                      "js-reveal-item relative mt-[18px] flex w-full max-w-[260px] flex-col items-center sm:mt-[16px] sm:max-w-none",
+                      item.desktopOffsetClass
+                    )}
+                  >
+                    {/* Left-Right Pendulum Swing driven by GSAP ScrollTrigger */}
+                    <div className="js-polaroid-float w-full">
+                      {/* Gentle ambient left-right breeze swing */}
+                      <div
+                        className="animate-pendulum-sway w-full"
+                        style={{ animationDelay: `${-(idx * 1.15)}s` }}
+                      >
+                        {/* Tilted Polaroid with hover straighten */}
                         <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-2.5 border border-light-gold/35"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-1/2 left-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 opacity-18"
+                          className={cn(
+                            "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
+                            item.tiltClass
+                          )}
                         >
-                          <Image
-                            src="/images/hero-mandala.png"
-                            alt=""
-                            fill
-                            sizes="128px"
-                            className="object-contain select-none"
-                          />
-                        </div>
+                          {/* Wooden Clothespin clipped cleanly right onto the shared curved rope */}
+                          <div className="absolute -top-6 left-1/2 z-20 -translate-x-1/2 scale-[0.78] sm:-top-7 sm:scale-100">
+                            <WoodenClothespin />
+                          </div>
 
-                        <div className="relative z-10 flex flex-col items-center">
-                          <span
-                            lang={language}
-                            className={cn(
-                              "mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-gold/55 bg-deep-red/70 text-xs font-semibold text-light-gold",
-                              language === "bn"
-                                ? "font-bengali-serif"
-                                : "font-english-serif"
-                            )}
-                          >
-                            {t(item.badgeNumber)}
-                          </span>
-                          <BilingualText
-                            text={TRANSLATIONS.invitation.momentsSection.photoPending}
-                            as="p"
-                            variant="caption"
-                            className="max-w-[155px] text-[11px] leading-relaxed text-ivory/90"
-                          />
+                          {/* Classic White Polaroid Mat Frame */}
+                          <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-2 pb-3 shadow-[0_18px_36px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5 sm:shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)]">
+                            <div className="relative aspect-[4/4.65] w-full overflow-hidden rounded-[2px] bg-gradient-to-br from-[#7B1E19] via-[#5F1512] to-[#3B0B09]">
+                              {item.photoSrc ? (
+                                <Image
+                                  src={item.photoSrc}
+                                  alt={t(item.alt)}
+                                  fill
+                                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 280px, 260px"
+                                  className={cn(
+                                    "object-cover transition-transform duration-700 ease-out group-hover:scale-105",
+                                    item.objectPositionClass ?? "object-center"
+                                  )}
+                                />
+                              ) : (
+                                <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center text-ivory">
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-2.5 border border-light-gold/35"
+                                  />
+                                  <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute top-1/2 left-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 opacity-18"
+                                  >
+                                    <Image
+                                      src="/images/hero-mandala.png"
+                                      alt=""
+                                      fill
+                                      sizes="128px"
+                                      className="object-contain select-none"
+                                    />
+                                  </div>
+
+                                  <div className="relative z-10 flex flex-col items-center">
+                                    <span
+                                      lang={language}
+                                      className={cn(
+                                        "mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-gold/55 bg-deep-red/70 text-xs font-semibold text-light-gold",
+                                        language === "bn"
+                                          ? "font-bengali-serif"
+                                          : "font-english-serif"
+                                      )}
+                                    >
+                                      {t(item.badgeNumber)}
+                                    </span>
+                                    <BilingualText
+                                      text={
+                                        TRANSLATIONS.invitation.momentsSection
+                                          .photoPending
+                                      }
+                                      as="p"
+                                      variant="caption"
+                                      className="max-w-[155px] text-[11px] leading-relaxed text-ivory/90"
+                                    />
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Polaroid Caption Strip */}
+                            <figcaption className="mt-2 text-center sm:mt-3">
+                              <p
+                                lang={language}
+                                className={cn(
+                                  "text-xs font-semibold text-dark-brown sm:text-sm",
+                                  language === "bn"
+                                    ? "font-bengali-serif"
+                                    : "font-english-serif"
+                                )}
+                              >
+                                {t(item.caption)}
+                              </p>
+                              <p
+                                lang={language}
+                                className={cn(
+                                  "mt-0.5 text-[10px] italic text-text-brown/80 sm:text-[11px]",
+                                  language === "bn"
+                                    ? "font-bengali-sans not-italic"
+                                    : "font-english-serif"
+                                )}
+                              >
+                                {t(item.subCaption)}
+                              </p>
+                            </figcaption>
+                          </figure>
                         </div>
                       </div>
-                    )}
+                    </div>
                   </div>
-
-                  {/* Polaroid Caption Strip */}
-                  <figcaption className="mt-2 text-center sm:mt-3">
-                    <p
-                      lang={language}
-                      className={cn(
-                        "text-xs font-semibold text-dark-brown sm:text-sm",
-                        language === "bn"
-                          ? "font-bengali-serif"
-                          : "font-english-serif"
-                      )}
-                    >
-                      {t(item.caption)}
-                    </p>
-                    <p
-                      lang={language}
-                      className={cn(
-                        "mt-0.5 text-[10px] italic text-text-brown/80 sm:text-[11px]",
-                        language === "bn"
-                          ? "font-bengali-sans not-italic"
-                          : "font-english-serif"
-                      )}
-                    >
-                      {t(item.subCaption)}
-                    </p>
-                  </figcaption>
-                </figure>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         ))}
