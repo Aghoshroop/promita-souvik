@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
       fullName: { bn: "সৌভিক চৌধুরী", en: "Souvik Chowdhury" },
       photo: {
         status: "ready" as "pending" | "ready",
-        src: "/images/groom-portrait.webp" as string | null,
+        src: "/images/groom-portrait.jpg" as string | null,
         placeholderLabel: {
           bn: "বরের আলোকচিত্র শীঘ্রই যুক্ত হবে",
           en: "Groom photograph — Pending upload",
