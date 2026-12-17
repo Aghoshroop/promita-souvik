@@ -11,6 +11,7 @@ import { WEDDING_DATA } from "@/data/wedding";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
 import {
+  animateFloatingPolaroids,
   animateGentleParallax,
   animateHeroScrollDepth,
   animateScheduleCards,
@@ -142,6 +143,7 @@ export function WeddingInvitationExperience() {
         animateGentleParallax(".js-parallax-down", 76);
         animateGentleParallax(".js-parallax-card", -40);
         animateScrubRotate(".js-parallax-rotate", 34);
+        animateFloatingPolaroids(".js-polaroid-float");
         refreshAllScrollTriggers();
       }, mainRef);
 

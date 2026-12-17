@@ -565,3 +565,43 @@ export function animateScheduleCards(selector = ".js-schedule-item"): void {
     );
   });
 }
+
+/**
+ * Gives hanging Polaroid photo frames staggered scroll-linked vertical float and gentle breeze sway.
+ */
+export function animateFloatingPolaroids(selector = ".js-polaroid-float"): void {
+  ensureGsapRegistered();
+  if (typeof document === "undefined" || shouldReduceMotion()) {
+    return;
+  }
+
+  const mobile = isMobileViewport();
+  const yAmplitude = mobile ? 26 : 38;
+  const tiltAmplitude = mobile ? 2.4 : 3.2;
+
+  document.querySelectorAll(selector).forEach((el, idx) => {
+    const triggerSection = el.closest("section") ?? el;
+    const dir = idx % 2 === 0 ? 1 : -1;
+    const speedFactor = 0.8 + (idx % 3) * 0.25;
+
+    gsap.fromTo(
+      el,
+      {
+        y: -yAmplitude * dir * speedFactor,
+        rotation: -tiltAmplitude * dir,
+      },
+      {
+        y: yAmplitude * dir * speedFactor,
+        rotation: tiltAmplitude * dir,
+        ease: "none",
+        transformOrigin: "50% 0%",
+        scrollTrigger: {
+          trigger: triggerSection,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1.15,
+        },
+      }
+    );
+  });
+}

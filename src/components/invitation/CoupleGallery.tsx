@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { COUPLE_GALLERY } from "@/data/gallery";
+import { COUPLE_GALLERY, type CoupleMomentItem } from "@/data/gallery";
 import { TRANSLATIONS } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,6 @@ function WoodenClothespin() {
       aria-hidden="true"
       className="pointer-events-none drop-shadow-[0_4px_6px_rgba(52,35,29,0.35)]"
     >
-      {/* Top grip */}
       <rect
         x="4.5"
         y="1"
@@ -29,7 +28,6 @@ function WoodenClothespin() {
         stroke="#7A5226"
         strokeWidth="0.9"
       />
-      {/* Metallic spring coil */}
       <rect
         x="3.5"
         y="16.5"
@@ -40,7 +38,6 @@ function WoodenClothespin() {
         stroke="#593B19"
         strokeWidth="0.8"
       />
-      {/* Clamping prong */}
       <rect
         x="5"
         y="20.5"
@@ -64,17 +61,164 @@ function WoodenClothespin() {
   );
 }
 
+interface GalleryRowProps {
+  items: CoupleMomentItem[];
+  wirePath: string;
+}
+
+function GalleryRow({ items, wirePath }: GalleryRowProps) {
+  const { language, t } = useLanguage();
+
+  return (
+    <div className="relative mx-auto w-full max-w-6xl pt-6 lg:pt-10">
+      {/* Desktop Diagonal Curved Golden Twine Wire */}
+      <div className="js-reveal-item pointer-events-none absolute top-2 left-0 z-10 hidden h-[108px] w-full lg:block">
+        <svg
+          viewBox="0 0 1000 108"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="h-full w-full"
+        >
+          <path
+            d={wirePath}
+            fill="none"
+            stroke="#B48740"
+            strokeOpacity="0.86"
+            strokeWidth="2.1"
+          />
+        </svg>
+      </div>
+
+      {/* 4 Columns on Desktop, 2 Columns on Tablet, 1 Column Cascade on Mobile */}
+      <div className="relative z-10 grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4 lg:items-start lg:gap-6">
+        {items.map((item) => (
+          <div
+            key={item.id}
+            className={cn(
+              "js-reveal-item relative flex w-[min(78vw,270px)] flex-col items-center sm:w-full",
+              item.desktopOffsetClass
+            )}
+          >
+            {/* Hanging drop cord above clothespin on mobile/tablet & continuous anchor */}
+            <div
+              aria-hidden="true"
+              className="mb-[-14px] h-7 w-px bg-gradient-to-b from-transparent via-antique-gold to-[#9B7542] lg:h-4"
+            />
+
+            {/* Floating scrub wrapper driven smoothly by GSAP ScrollTrigger */}
+            <div className="js-polaroid-float w-full">
+              {/* Tilted Polaroid with hover straightening */}
+              <div
+                className={cn(
+                  "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
+                  item.tiltClass
+                )}
+              >
+                {/* Wooden Clothespin clipped to top edge */}
+                <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
+                  <WoodenClothespin />
+                </div>
+
+                {/* Classic White Polaroid Mat Frame */}
+                <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-3 pb-4 shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)] sm:p-3 sm:pb-5">
+                  <div className="relative aspect-[4/4.65] w-full overflow-hidden rounded-[2px] bg-gradient-to-br from-[#7B1E19] via-[#5F1512] to-[#3B0B09]">
+                    {item.photoSrc ? (
+                      <Image
+                        src={item.photoSrc}
+                        alt={t(item.alt)}
+                        fill
+                        sizes="(max-width: 640px) 270px, (max-width: 1024px) 280px, 260px"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center text-ivory">
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-2.5 border border-light-gold/35"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-1/2 left-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 opacity-18"
+                        >
+                          <Image
+                            src="/images/hero-mandala.png"
+                            alt=""
+                            fill
+                            sizes="128px"
+                            className="object-contain select-none"
+                          />
+                        </div>
+
+                        <div className="relative z-10 flex flex-col items-center">
+                          <span
+                            lang={language}
+                            className={cn(
+                              "mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-light-gold/55 bg-deep-red/70 text-xs font-semibold text-light-gold",
+                              language === "bn"
+                                ? "font-bengali-serif"
+                                : "font-english-serif"
+                            )}
+                          >
+                            {t(item.badgeNumber)}
+                          </span>
+                          <BilingualText
+                            text={TRANSLATIONS.invitation.momentsSection.photoPending}
+                            as="p"
+                            variant="caption"
+                            className="max-w-[155px] text-[11px] leading-relaxed text-ivory/90"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Polaroid Caption Strip */}
+                  <figcaption className="mt-3 text-center">
+                    <p
+                      lang={language}
+                      className={cn(
+                        "text-sm font-semibold text-dark-brown",
+                        language === "bn"
+                          ? "font-bengali-serif"
+                          : "font-english-serif"
+                      )}
+                    >
+                      {t(item.caption)}
+                    </p>
+                    <p
+                      lang={language}
+                      className={cn(
+                        "mt-0.5 text-[11px] italic text-text-brown/80",
+                        language === "bn"
+                          ? "font-bengali-sans not-italic"
+                          : "font-english-serif"
+                      )}
+                    >
+                      {t(item.subCaption)}
+                    </p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Hanging Polaroid Couple Gallery ("আমাদের গল্প").
- * Suspends Polaroid photo frames along a warm golden twine cord with wooden clothespins.
+ * Two rows of 4 hanging columns floating smoothly with scroll.
  */
 export function CoupleGallery() {
-  const { language, t } = useLanguage();
+  const firstRow = COUPLE_GALLERY.slice(0, 4);
+  const secondRow = COUPLE_GALLERY.slice(4, 8);
 
   return (
     <section
       id="moments"
-      className="wedding-texture-overlay relative z-20 flex min-h-[92svh] w-full items-center overflow-hidden bg-gradient-to-b from-warm-cream via-warm-cream/95 to-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
+      className="wedding-texture-overlay relative z-20 flex min-h-[100svh] w-full items-center overflow-hidden bg-gradient-to-b from-warm-cream via-warm-cream/95 to-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
     >
       {/* Subtle rotating corner mandala watermarks */}
       <div
@@ -116,8 +260,8 @@ export function CoupleGallery() {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl">
-        {/* Centered Header matching reference ("ছোট্ট মিষ্টি মুহূর্ত / আমাদের গল্প") */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        {/* Centered Header */}
         <div className="js-reveal-item text-center">
           <BilingualText
             text={TRANSLATIONS.invitation.momentsSection.eyebrow}
@@ -141,144 +285,16 @@ export function CoupleGallery() {
           </div>
         </div>
 
-        {/* Hanging String + Polaroid Photo Frames */}
-        <div className="relative mx-auto w-full max-w-4xl pt-4 md:pt-8">
-          {/* Desktop Diagonal Curved Golden Twine Wire passing behind clothespins */}
-          <svg
-            viewBox="0 0 1000 112"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-            className="js-reveal-item pointer-events-none absolute top-0 left-0 z-10 hidden h-[112px] w-full md:block"
-          >
-            <path
-              d="M -20,92 Q 500,52 1020,8"
-              fill="none"
-              stroke="#B48740"
-              strokeOpacity="0.88"
-              strokeWidth="2.2"
-            />
-            <path
-              d="M -20,93.5 Q 500,53.5 1020,9.5"
-              fill="none"
-              stroke="#593B19"
-              strokeOpacity="0.22"
-              strokeWidth="1"
-            />
-          </svg>
-
-          {/* 3 Hanging Polaroid Frames */}
-          <div className="relative z-10 grid grid-cols-1 justify-items-center gap-12 md:grid-cols-3 md:items-start md:gap-8 lg:gap-10">
-            {COUPLE_GALLERY.map((item, idx) => (
-              <div
-                key={item.id}
-                className={cn(
-                  "js-reveal-item relative flex w-[min(78vw,275px)] flex-col items-center md:w-full",
-                  item.desktopOffsetClass
-                )}
-              >
-                {/* Mobile individual hanging cord above clothespin */}
-                <div
-                  aria-hidden="true"
-                  className="mb-[-14px] h-7 w-px bg-gradient-to-b from-transparent via-antique-gold to-[#9B7542] md:hidden"
-                />
-
-                {/* Clothespin + Tilted Swaying Polaroid */}
-                <div
-                  className={cn(
-                    "group relative w-full origin-top transition-transform duration-500 ease-out hover:rotate-0 hover:scale-[1.03]",
-                    item.tiltClass
-                  )}
-                >
-                  {/* Wooden Clothespin clipped onto twine & top edge */}
-                  <div className="absolute -top-7 left-1/2 z-20 -translate-x-1/2">
-                    <WoodenClothespin />
-                  </div>
-
-                  {/* Classic White Polaroid Mat Frame */}
-                  <figure className="relative overflow-hidden rounded-[4px] border border-antique-gold/30 bg-[#FCF9F1] p-3 pb-5 shadow-[0_22px_45px_-14px_rgba(52,35,29,0.34)] sm:p-3.5 sm:pb-6">
-                    {/* Inner Photograph Viewport */}
-                    <div className="relative aspect-[4/4.7] w-full overflow-hidden rounded-[2px] bg-gradient-to-br from-[#7B1E19] via-[#5F1512] to-[#3B0B09]">
-                      {item.photoSrc ? (
-                        <Image
-                          src={item.photoSrc}
-                          alt={t(item.alt)}
-                          fill
-                          sizes="(max-width: 768px) 275px, 280px"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="relative flex h-full w-full flex-col items-center justify-center p-5 text-center text-ivory">
-                          {/* Inner fine gold frame border */}
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-2.5 border border-light-gold/35"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 left-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 opacity-18"
-                          >
-                            <Image
-                              src="/images/hero-mandala.png"
-                              alt=""
-                              fill
-                              sizes="144px"
-                              className="object-contain select-none"
-                            />
-                          </div>
-
-                          <div className="relative z-10 flex flex-col items-center">
-                            <span
-                              lang={language}
-                              className={cn(
-                                "mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-gold/55 bg-deep-red/70 text-xs font-semibold text-light-gold",
-                                language === "bn"
-                                  ? "font-bengali-serif"
-                                  : "font-english-serif"
-                              )}
-                            >
-                              {idx === 0 ? "০১" : idx === 1 ? "০২" : "০৩"}
-                            </span>
-                            <BilingualText
-                              text={TRANSLATIONS.invitation.momentsSection.photoPending}
-                              as="p"
-                              variant="caption"
-                              className="max-w-[165px] text-xs leading-relaxed text-ivory/90"
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Polaroid Caption Strip */}
-                    <figcaption className="mt-3.5 text-center">
-                      <p
-                        lang={language}
-                        className={cn(
-                          "text-sm font-semibold text-dark-brown sm:text-base",
-                          language === "bn"
-                            ? "font-bengali-serif"
-                            : "font-english-serif"
-                        )}
-                      >
-                        {t(item.caption)}
-                      </p>
-                      <p
-                        lang={language}
-                        className={cn(
-                          "mt-0.5 text-[11px] italic text-text-brown/80 sm:text-xs",
-                          language === "bn"
-                            ? "font-bengali-sans not-italic"
-                            : "font-english-serif"
-                        )}
-                      >
-                        {t(item.subCaption)}
-                      </p>
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Two Hanging Gallery Rows (8 Polaroids total) */}
+        <div className="space-y-16 lg:space-y-20">
+          <GalleryRow
+            items={firstRow}
+            wirePath="M -20,89 Q 500,48 1020,11"
+          />
+          <GalleryRow
+            items={secondRow}
+            wirePath="M -20,11 Q 500,48 1020,89"
+          />
         </div>
       </div>
     </section>
