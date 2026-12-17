@@ -6,7 +6,6 @@ export interface FamilySection {
   relationNote: LocalizedText;
   father?: LocalizedText;
   mother?: LocalizedText;
-  brother?: LocalizedText;
   residence?: LocalizedText;
   inviter?: LocalizedText;
   detailsStatus: "pending" | "ready";
@@ -36,10 +35,6 @@ export const FAMILY_DATA: FamilySection[] = [
       bn: "শ্রীমতী মিঠু ঘোষ",
       en: "Mrs. Mithu Ghosh",
     },
-    brother: {
-      bn: "প্রতিম ঘোষ",
-      en: "Pratim Ghosh",
-    },
     residence: {
       bn: "ঘোষপাড়া, বিবেকানন্দ পার্ক, সোদপুর, কলকাতা - ৭০০১১২",
       en: "Ghoshpara, Vivekananda Park, Sodepur, Kolkata - 700112",
@@ -50,8 +45,8 @@ export const FAMILY_DATA: FamilySection[] = [
     },
     detailsStatus: "ready",
     placeholderMessage: {
-      bn: "পিতা: শ্রী প্রবীর ঘোষ • মাতা: শ্রীমতী মিঠু ঘোষ • ভ্রাতা: প্রতিম ঘোষ",
-      en: "Father: Mr. Prabir Ghosh • Mother: Mrs. Mithu Ghosh • Brother: Pratim Ghosh",
+      bn: "পিতা: শ্রী প্রবীর ঘোষ • মাতা: শ্রীমতী মিঠু ঘোষ",
+      en: "Father: Mr. Prabir Ghosh • Mother: Mrs. Mithu Ghosh",
     },
   },
   {

@@ -85,23 +85,6 @@ export function FamiliesUnion() {
             />
           </div>
 
-          {family.brother && (
-            <div className="border-t border-antique-gold/30 pt-2.5">
-              <BilingualText
-                text={TRANSLATIONS.invitation.familiesSection.brotherLabel}
-                as="span"
-                variant="caption"
-                className="block text-[11px] text-text-brown/80"
-              />
-              <BilingualText
-                text={family.brother}
-                as="p"
-                variant="subheading"
-                className="mt-0.5 text-dark-brown"
-              />
-            </div>
-          )}
-
           {family.residence && (
             <div className="border-t border-antique-gold/30 pt-2.5">
               <BilingualText

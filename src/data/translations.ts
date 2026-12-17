@@ -147,10 +147,6 @@ export const TRANSLATIONS = {
         bn: "মাতা",
         en: "Mother",
       },
-      brotherLabel: {
-        bn: "ভ্রাতা",
-        en: "Brother",
-      },
       residenceLabel: {
         bn: "নিবাস",
         en: "Residence",
