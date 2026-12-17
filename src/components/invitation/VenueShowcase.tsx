@@ -134,6 +134,13 @@ export function VenueShowcase() {
                 variant="body"
                 className="mt-3 text-sm text-text-brown"
               />
+
+              <BilingualText
+                text={SITE_CONFIG.wedding.venue.direction}
+                as="p"
+                variant="caption"
+                className="mt-3 rounded-xl border border-antique-gold/40 bg-ivory/75 px-3.5 py-2 text-xs leading-relaxed text-vermilion/90"
+              />
             </div>
 
             <div className="mt-6 pt-2">

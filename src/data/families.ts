@@ -7,14 +7,15 @@ export interface FamilySection {
   father?: LocalizedText;
   mother?: LocalizedText;
   brother?: LocalizedText;
+  residence?: LocalizedText;
+  inviter?: LocalizedText;
   detailsStatus: "pending" | "ready";
   placeholderMessage: LocalizedText;
 }
 
 /**
- * Centralized family structure.
- * Bride's family members (Prabir Ghosh, Mithu Ghosh & Pratim Ghosh) are confirmed;
- * Groom's family member names remain pending until provided.
+ * Centralized family structure sourced directly from the printed Bengali & English wedding cards
+ * (including handwritten proof corrections).
  */
 export const FAMILY_DATA: FamilySection[] = [
   {
@@ -25,40 +26,60 @@ export const FAMILY_DATA: FamilySection[] = [
     },
     relationNote: {
       bn: "কনে প্রমিতা ঘোষের পরিবার",
-      en: "Family of the Bride, Promita Ghosh",
+      en: "Bride: Promita Ghosh",
     },
     father: {
-      bn: "প্রবীর ঘোষ",
-      en: "Prabir Ghosh",
+      bn: "শ্রী প্রবীর ঘোষ",
+      en: "Mr. Prabir Ghosh",
     },
     mother: {
-      bn: "মিঠু ঘোষ",
-      en: "Mithu Ghosh",
+      bn: "শ্রীমতী মিঠু ঘোষ",
+      en: "Mrs. Mithu Ghosh",
     },
     brother: {
       bn: "প্রতিম ঘোষ",
       en: "Pratim Ghosh",
     },
+    residence: {
+      bn: "ঘোষপাড়া, বিবেকানন্দ পার্ক, সোদপুর, কলকাতা - ৭০০১১২",
+      en: "Ghoshpara, Vivekananda Park, Sodepur, Kolkata - 700112",
+    },
+    inviter: {
+      bn: "শ্রী প্রদীপ ঘোষ (বড় জেঠু)",
+      en: "Shri Pradip Ghosh (Eldest paternal uncle of the bride)",
+    },
     detailsStatus: "ready",
     placeholderMessage: {
-      bn: "পিতা: প্রবীর ঘোষ • মাতা: মিঠু ঘোষ • ভ্রাতা: প্রতিম ঘোষ",
-      en: "Father: Prabir Ghosh • Mother: Mithu Ghosh • Brother: Pratim Ghosh",
+      bn: "পিতা: শ্রী প্রবীর ঘোষ • মাতা: শ্রীমতী মিঠু ঘোষ • ভ্রাতা: প্রতিম ঘোষ",
+      en: "Father: Mr. Prabir Ghosh • Mother: Mrs. Mithu Ghosh • Brother: Pratim Ghosh",
     },
   },
   {
     id: "groom-family",
     surnameTitle: {
       bn: "চৌধুরী পরিবার",
-      en: "The Chowdhuri Family",
+      en: "The Chowdhury Family",
     },
     relationNote: {
-      bn: "বর সৌভিক চৌধুরীর পরিবার",
-      en: "Family of the Groom, Souvik Chowdhuri",
+      bn: "বর সৌভিক চৌধুরীর পরিবার (একমাত্র পুত্র)",
+      en: "Groom: Souvik Chowdhury (Only Son)",
     },
-    detailsStatus: "pending",
+    father: {
+      bn: "শ্রী তুষার চৌধুরী",
+      en: "Mr. Tusar Choudhary",
+    },
+    mother: {
+      bn: "শ্রীমতী শম্পা চৌধুরী",
+      en: "Mrs. Shampa Chowdhury",
+    },
+    residence: {
+      bn: "খড়কুশমা, গড়বেতা, পশ্চিম মেদিনীপুর, পশ্চিমবঙ্গ - ৭২১১২৭",
+      en: "Kharkushma, Garhbeta, Paschim Medinipur, West Bengal - 721127",
+    },
+    detailsStatus: "ready",
     placeholderMessage: {
-      bn: "পরিবারের সদস্যদের নাম ও শুভেচ্ছা বার্তা পরবর্তী পর্যায়ে যুক্ত করা হবে।",
-      en: "Family members' names and blessings will be added once confirmed.",
+      bn: "পিতা: শ্রী তুষার চৌধুরী • মাতা: শ্রীমতী শম্পা চৌধুরী",
+      en: "Father: Mr. Tusar Choudhary • Mother: Mrs. Shampa Chowdhury",
     },
   },
 ];

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { OrnamentalDivider } from "@/components/decorative/OrnamentalDivider";
 import { BilingualText } from "@/components/typography/BilingualText";
 
-const TARGET_TIMESTAMP = new Date("2027-01-25T00:00:00+05:30").getTime();
+const TARGET_TIMESTAMP = new Date("2027-01-29T19:00:00+05:30").getTime();
 
 const BENGALI_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 
@@ -60,10 +60,11 @@ export function WeddingDayCountdown() {
       "BEGIN:VEVENT",
       "UID:promita-souvik-20270125@wedding",
       "DTSTAMP:20261215T000000Z",
-      "DTSTART;VALUE=DATE:20270125",
-      "DTEND;VALUE=DATE:20270126",
-      "SUMMARY:Promita Ghosh & Souvik Chowdhuri — Shubho Bibaho",
-      "DESCRIPTION:Traditional Bengali Wedding of Promita Ghosh and Souvik Chowdhuri (Venue pending).",
+      "DTSTART:20270129T190000",
+      "DTEND:20270130T000000",
+      "SUMMARY:Promita Ghosh & Souvik Chowdhury — Shubho Bibaho",
+      "LOCATION:Prabhasini Banquet, Indraloke, HB Town, Natagarh, Sodepur, Panihati, West Bengal - 700110",
+      "DESCRIPTION:Traditional Bengali Wedding of Promita Ghosh and Souvik Chowdhury at Prabhasini Banquet, HB Town, Sodepur (14 Magh 1433, 7:00 PM).",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -72,7 +73,7 @@ export function WeddingDayCountdown() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "Promita-Souvik-Wedding-25Jan2027.ics";
+    link.download = "Promita-Souvik-Wedding-29Jan2027.ics";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -53,12 +53,12 @@ export const metadata: Metadata = {
   applicationName: SITE_CONFIG.seo.title,
   keywords: [
     "Promita Ghosh",
-    "Souvik Chowdhuri",
+    "Souvik Chowdhury",
     "Bengali Wedding Invitation",
     "প্রমিতা ঘোষ",
     "সৌভিক চৌধুরী",
     "শুভ বিবাহ",
-    "25 January 2027",
+    "29 January 2027",
   ],
   openGraph: {
     title: SITE_CONFIG.seo.title,

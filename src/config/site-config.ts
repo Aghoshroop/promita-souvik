@@ -24,8 +24,8 @@ export const SITE_CONFIG = {
     },
     groom: {
       firstName: { bn: "সৌভিক", en: "Souvik" },
-      lastName: { bn: "চৌধুরী", en: "Chowdhuri" },
-      fullName: { bn: "সৌভিক চৌধুরী", en: "Souvik Chowdhuri" },
+      lastName: { bn: "চৌধুরী", en: "Chowdhury" },
+      fullName: { bn: "সৌভিক চৌধুরী", en: "Souvik Chowdhury" },
       photo: {
         status: "pending" as const,
         src: null as string | null,
@@ -37,29 +37,41 @@ export const SITE_CONFIG = {
     },
   },
   wedding: {
-    isoDate: "2027-01-25",
+    isoDate: "2027-01-29",
     displayDate: {
-      bn: "২৫ জানুয়ারি, ২০২৭",
-      en: "25 January 2027",
+      bn: "২৯ জানুয়ারি, ২০২৭",
+      en: "29 January 2027",
+    },
+    bengaliCalendarDate: {
+      bn: "১৪ই মাঘ, ১৪৩৩ (শুক্রবার)",
+      en: "14 Magh 1433 (Friday)",
+    },
+    ceremonyTime: {
+      bn: "সন্ধ্যা ৭ ঘটিকায়",
+      en: "7:00 PM (Evening)",
     },
     venue: {
       status: "confirmed" as "pending" | "confirmed",
       name: {
-        bn: "প্রবাসিনী ব্যাঙ্কোয়েট",
-        en: "Pravashini Banquet",
+        bn: "প্রভাসিনী ব্যাঙ্কোয়েট",
+        en: "Prabhasini Banquet",
       },
       address: {
-        bn: "সোদপুর, কলকাতা, পশ্চিমবঙ্গ",
-        en: "Sodepur, Kolkata, West Bengal",
+        bn: "ইন্দ্রলোক, এইচ বি টাউন, নাটাগড়, সোদপুর, পানিহাটি, পশ্চিমবঙ্গ - ৭০০১১০",
+        en: "Indraloke, HB Town, Natagarh, Sodepur, Panihati, West Bengal - 700110",
+      },
+      direction: {
+        bn: "পথনির্দেশ: সোদপুর স্টেশন থেকে অটো ধরে এইচ বি টাউন স্টপেজ।",
+        en: "Direction: From Sodepur Station, take an auto up to the HB Town stoppage.",
       },
       mapsUrl: "https://maps.app.goo.gl/ktVL64GVZWuUDnb29?g_st=aw",
-      mapQuery: "Pravashini Banquet, Sodepur, Kolkata, West Bengal" as
+      mapQuery: "Prabhasini Banquet, Indraloke, HB Town, Natagarh, Sodepur, Kolkata, West Bengal 700110" as
         | string
         | null,
       embedUrl: null as string | null,
     },
     otherEventsStatus: "pending" as const,
-    familyInfoStatus: "pending" as const,
+    familyInfoStatus: "ready" as const,
   },
   i18n: {
     defaultLanguage: "bn" as Language,
@@ -88,8 +100,8 @@ export const SITE_CONFIG = {
     title: "প্রমিতা ও সৌভিক | শুভ বিবাহ | Promita & Souvik Wedding",
     shortTitle: "প্রমিতা × সৌভিক",
     description: {
-      bn: "আগামী ২৫ জানুয়ারি, ২০২৭ তারিখে প্রমিতা ঘোষ ও সৌভিক চৌধুরীর শুভ বিবাহের সনাতন বাঙালি ডিজিটাল আমন্ত্রণপত্র।",
-      en: "Traditional Bengali digital wedding invitation for Promita Ghosh and Souvik Chowdhuri on 25 January 2027.",
+      bn: "আগামী ২৯ জানুয়ারি, ২০২৭ (১৪ই মাঘ, ১৪৩৩, শুক্রবার) প্রমিতা ঘোষ ও সৌভিক চৌধুরীর শুভ বিবাহের সনাতন বাঙালি ডিজিটাল আমন্ত্রণপত্র।",
+      en: "Traditional Bengali digital wedding invitation for Promita Ghosh and Souvik Chowdhury on Friday, 29 January 2027.",
     },
     ogImage: "/images/og-wedding-placeholder.png",
     favicon: "/favicon.ico",

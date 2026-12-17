@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Promita Ghosh & Souvik Chowdhuri — Shubho Bibaho | 25 January 2027";
+export const alt = "Promita Ghosh & Souvik Chowdhury — Shubho Bibaho | 29 January 2027";
 export const size = {
   width: 1200,
   height: 630,
@@ -81,7 +81,7 @@ export default function OpenGraphImage() {
             letterSpacing: "0.08em",
           }}
         >
-          GHOSH &amp; CHOWDHURI FAMILIES
+          GHOSH &amp; CHOWDHURY FAMILIES
         </div>
 
         <div
@@ -96,7 +96,7 @@ export default function OpenGraphImage() {
             color: "#E0BC77",
           }}
         >
-          25 JANUARY 2027
+          29 JANUARY 2027
         </div>
       </div>
     ),

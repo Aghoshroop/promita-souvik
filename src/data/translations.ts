@@ -3,8 +3,8 @@ import type { Language } from "@/config/site-config";
 export const TRANSLATIONS = {
   header: {
     brandSubtitle: {
-      bn: "শুভ বিবাহ • ২৫ জানুয়ারি, ২০২৭",
-      en: "Shubho Bibaho • 25 January 2027",
+      bn: "শুভ বিবাহ • ২৯ জানুয়ারি, ২০২৭",
+      en: "Shubho Bibaho • 29 January 2027",
     },
     languageAriaLabel: {
       bn: "ভাষা পরিবর্তন করুন",
@@ -14,11 +14,11 @@ export const TRANSLATIONS = {
   footer: {
     note: {
       bn: "সাদর আমন্ত্রণে — ঘোষ ও চৌধুরী পরিবার",
-      en: "Warmly Invited — The Ghosh & Chowdhuri Families",
+      en: "Warmly Invited — The Ghosh & Chowdhury Families",
     },
     copyright: {
-      bn: "প্রমিতা ঘোষ × সৌভিক চৌধুরী • ২৫ জানুয়ারি, ২০২৭",
-      en: "Promita Ghosh × Souvik Chowdhuri • 25 January 2027",
+      bn: "প্রমিতা ঘোষ × সৌভিক চৌধুরী • ২৯ জানুয়ারি, ২০২৭",
+      en: "Promita Ghosh × Souvik Chowdhury • 29 January 2027",
     },
   },
   invitation: {
@@ -100,8 +100,8 @@ export const TRANSLATIONS = {
         en: "প্রমিতা ঘোষ",
       },
       description: {
-        bn: "ঘোষ পরিবারের আদরের কন্যা। নতুন জীবনের শুভ সূচনায় আপনাদের সকলের স্নেহ ও আশীর্বাদ একান্ত কাম্য।",
-        en: "Beloved daughter of the Ghosh family. Seeking your warmth, love, and blessings at the beginning of a new chapter.",
+        bn: "ঘোষপাড়া, সোদপুর নিবাসী শ্রী প্রবীর ঘোষ ও শ্রীমতী মিঠু ঘোষের আদরের কন্যা। নতুন জীবনের শুভ সূচনায় আপনাদের সকলের স্নেহ ও আশীর্বাদ একান্ত কাম্য।",
+        en: "Beloved daughter of Mr. Prabir Ghosh & Mrs. Mithu Ghosh of Ghoshpara, Sodepur. Seeking your warmth, love, and blessings at the beginning of a new chapter.",
       },
       nextLabel: {
         bn: "বর পরিচিতি দেখুন",
@@ -115,15 +115,15 @@ export const TRANSLATIONS = {
       },
       fullName: {
         bn: "সৌভিক চৌধুরী",
-        en: "Souvik Chowdhuri",
+        en: "Souvik Chowdhury",
       },
       secondaryName: {
-        bn: "Souvik Chowdhuri",
+        bn: "Souvik Chowdhury",
         en: "সৌভিক চৌধুরী",
       },
       description: {
-        bn: "চৌধুরী পরিবারের স্নেহের পুত্র। নতুন অধ্যায় ও যুগল জীবনের পথচলায় আপনাদের সকলের শুভকামনা কাম্য।",
-        en: "Beloved son of the Chowdhuri family. Looking forward to celebrating this auspicious union surrounded by loved ones.",
+        bn: "খড়কুশমা, গড়বেতা নিবাসী শ্রী তুষার চৌধুরী ও শ্রীমতী শম্পা চৌধুরীর একমাত্র পুত্র। যুগল জীবনের শুভ পথচলায় আপনাদের সকলের শুভকামনা কাম্য।",
+        en: "Only son of Mr. Tusar Choudhary & Mrs. Shampa Chowdhury of Kharkushma, Garhbeta. Looking forward to celebrating this auspicious union surrounded by loved ones.",
       },
     },
     familiesSection: {
@@ -132,12 +132,12 @@ export const TRANSLATIONS = {
         en: "Two Families United Today",
       },
       brideSideLabel: {
-        bn: "কনে পক্ষ",
-        en: "Bride's Side",
+        bn: "পাত্রী পক্ষ",
+        en: "The Bride's Side",
       },
       groomSideLabel: {
-        bn: "বর পক্ষ",
-        en: "Groom's Side",
+        bn: "পাত্র পক্ষ",
+        en: "The Groom's Side",
       },
       fatherLabel: {
         bn: "পিতা",
@@ -150,6 +150,14 @@ export const TRANSLATIONS = {
       brotherLabel: {
         bn: "ভ্রাতা",
         en: "Brother",
+      },
+      residenceLabel: {
+        bn: "নিবাস",
+        en: "Residence",
+      },
+      inviterLabel: {
+        bn: "বিনীত",
+        en: "With Warm Regards",
       },
       andLabel: {
         bn: "ও",
@@ -170,24 +178,24 @@ export const TRANSLATIONS = {
         en: "The Wedding Day",
       },
       cardHeader: {
-        bn: "শুভ বিবাহ",
-        en: "THE WEDDING DAY",
+        bn: "শুভ বিবাহ • ১৪ই মাঘ, ১৪৩৩",
+        en: "THE WEDDING DAY • 14 MAGH 1433",
       },
       monthYear: {
         bn: "জানুয়ারি ২০২৭",
         en: "JANUARY 2027",
       },
       dayNumber: {
-        bn: "২৫",
-        en: "25",
+        bn: "২৯",
+        en: "29",
       },
       dayOfWeek: {
-        bn: "সোমবার",
-        en: "Monday",
+        bn: "শুক্রবার",
+        en: "Friday",
       },
       timingPending: {
-        bn: "লগ্ন সময় — নির্ধারিত হবে",
-        en: "Ceremony Timing — Pending",
+        bn: "সময়: সন্ধ্যা ৭ ঘটিকায়",
+        en: "Time: 7:00 PM (Evening)",
       },
       countingEyebrow: {
         bn: "অপেক্ষার প্রহর গুনছি",
@@ -204,8 +212,8 @@ export const TRANSLATIONS = {
         seconds: { bn: "সেকেন্ড", en: "Seconds" },
       },
       venuePendingNote: {
-        bn: "স্থান: প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর • লগ্ন সময় শীঘ্রই যুক্ত হবে",
-        en: "Venue: Pravashini Banquet, Sodepur • Ceremony timing pending",
+        bn: "বিবাহ বাসর: প্রভাসিনী ব্যাঙ্কোয়েট, এইচ বি টাউন, সোদপুর • সন্ধ্যা ৭ ঘটিকায়",
+        en: "Venue: Prabhasini Banquet, HB Town, Sodepur • 7:00 PM (Evening)",
       },
       addToCalendar: {
         bn: "ক্যালেন্ডারে যোগ করুন",
@@ -226,16 +234,16 @@ export const TRANSLATIONS = {
         en: "Open the formal wedding invitation letter",
       },
       letterHeading: {
-        bn: "শুভ বিবাহে সাদর আমন্ত্রণ",
+        bn: "সবিনয় নিবেদন",
         en: "With Warmth & Blessings",
       },
       letterBody: {
-        bn: "শ্রীশ্রীপ্রজাপতয়ে নমঃ। আগামী ২৫ জানুয়ারি, ২০২৭ (সোমবার) প্রমিতা ঘোষ এবং সৌভিক চৌধুরীর শুভ পরিণয় উপলক্ষে আপনাদের সাদর উপস্থিতি ও আন্তরিক আশীর্বাদ একান্ত কাম্য।",
-        en: "With the blessings of both the Ghosh and Chowdhuri families, we cordially invite you to grace the wedding ceremony of Promita Ghosh and Souvik Chowdhuri on Monday, 25 January 2027.",
+        bn: "প্রজাপতি ঋষির আশীর্বাদে মঙ্গলময় ও মাঙ্গলিক সানাইয়ের সুরে সুর মিলিয়ে আগামী ১৪ই মাঘ, ১৪৩৩ (ইং ২৯শে জানুয়ারি, ২০২৭) শুক্রবার আমার ভ্রাতা শ্রী প্রবীর ঘোষ ও ভ্রাতৃবধূ শ্রীমতী মিঠু ঘোষ-এর কন্যা কল্যাণীয়া প্রমিতা-র সহিত খড়কুশমা নিবাসী শ্রী তুষার চৌধুরী মহাশয় ও শ্রীমতী শম্পা চৌধুরী মহাশয়ার একমাত্র পুত্র কল্যাণীয় সৌভিক-এর শুভ পরিণয় সুসম্পন্ন হইবে। প্রতিদুপলক্ষে উক্ত দিবসে সন্ধ্যায় \"প্রভাসিনী অনুষ্ঠান ভবনে\" উপস্থিত হইয়া নব-দম্পতিকে আশীর্বাদ দানে ধন্য করিবেন। পত্রদ্বারা নিমন্ত্রণ ত্রুটি মার্জনীয়।",
+        en: "With the blessings of Lord Prajapati and to the auspicious melody of the shehnai, we joyfully invite you and your family to celebrate the wedding of Promita & Souvik on Friday, 29 January 2027 (14 Magh 1433) at 7:00 PM in Prabhasini Banquet, Indraloke, HB Town, Natagarh, Sodepur. Your presence and blessings will make the occasion complete. Kindly excuse this invitation by letter.",
       },
       letterPendingNote: {
-        bn: "বিবাহ বাসর: প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর • বিস্তারিত সময়সূচি শীঘ্রই যুক্ত হবে।",
-        en: "Venue: Pravashini Banquet, Sodepur • Detailed ceremony timings will be updated soon.",
+        bn: "বিনীত: শ্রী প্রদীপ ঘোষ (বড় জেঠু) • বিবাহ বাসর: প্রভাসিনী ব্যাঙ্কোয়েট, এইচ বি টাউন, সোদপুর (সন্ধ্যা ৭ ঘটিকায়)",
+        en: "With warm regards: Shri Pradip Ghosh (Eldest paternal uncle of the bride) • Prabhasini Banquet, Sodepur (7:00 PM)",
       },
       closeLabel: {
         bn: "বন্ধ করুন",
@@ -360,8 +368,8 @@ export const TRANSLATIONS = {
       rsvp: { bn: "আসবেন কিন্তু!", en: "RSVP" },
     },
     upcomingNote: {
-      bn: "সাদর আমন্ত্রণে — ঘোষ ও চৌধুরী পরিবার • প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর",
-      en: "Warmly Invited — The Ghosh & Chowdhuri Families • Pravashini Banquet, Sodepur",
+      bn: "সাদর আমন্ত্রণে — ঘোষ ও চৌধুরী পরিবার • প্রভাসিনী ব্যাঙ্কোয়েট, এইচ বি টাউন, সোদপুর",
+      en: "Warmly Invited — The Ghosh & Chowdhury Families • Prabhasini Banquet, HB Town, Sodepur",
     },
   },
 } as const;

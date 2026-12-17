@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import type { LocalizedText } from "@/config/site-config";
 import { FAMILY_DATA } from "@/data/families";
 import { TRANSLATIONS } from "@/data/translations";
 import { useLanguage } from "@/context/LanguageContext";
@@ -16,6 +17,123 @@ import { BilingualText } from "@/components/typography/BilingualText";
 export function FamiliesUnion() {
   const { language, t } = useLanguage();
   const [brideFamily, groomFamily] = FAMILY_DATA;
+
+  const renderFamilyColumn = (
+    family: (typeof FAMILY_DATA)[number],
+    sideLabel: LocalizedText
+  ) => (
+    <div className="js-reveal-item flex flex-col items-center px-4 md:px-10">
+      <BilingualText
+        text={sideLabel}
+        as="span"
+        variant="caption"
+        className="text-antique-gold"
+      />
+      <h3
+        lang={language}
+        className={cn(
+          "mt-2 text-dark-brown",
+          language === "bn"
+            ? "font-bengali-serif text-2xl font-bold sm:text-3xl"
+            : "font-english-serif text-3xl font-semibold sm:text-4xl"
+        )}
+      >
+        {t(family.surnameTitle)}
+      </h3>
+      <BilingualText
+        text={family.relationNote}
+        as="p"
+        variant="caption"
+        className="mt-1.5 text-vermilion/85"
+      />
+      {family.father && family.mother ? (
+        <div className="mt-5 space-y-2.5">
+          <div>
+            <BilingualText
+              text={TRANSLATIONS.invitation.familiesSection.fatherLabel}
+              as="span"
+              variant="caption"
+              className="block text-[11px] text-text-brown/80"
+            />
+            <BilingualText
+              text={family.father}
+              as="p"
+              variant="subheading"
+              className="mt-0.5 text-dark-brown"
+            />
+          </div>
+
+          <BilingualText
+            text={TRANSLATIONS.invitation.familiesSection.andLabel}
+            as="span"
+            variant="caption"
+            className="block text-antique-gold"
+          />
+
+          <div>
+            <BilingualText
+              text={TRANSLATIONS.invitation.familiesSection.motherLabel}
+              as="span"
+              variant="caption"
+              className="block text-[11px] text-text-brown/80"
+            />
+            <BilingualText
+              text={family.mother}
+              as="p"
+              variant="subheading"
+              className="mt-0.5 text-dark-brown"
+            />
+          </div>
+
+          {family.brother && (
+            <div className="border-t border-antique-gold/30 pt-2.5">
+              <BilingualText
+                text={TRANSLATIONS.invitation.familiesSection.brotherLabel}
+                as="span"
+                variant="caption"
+                className="block text-[11px] text-text-brown/80"
+              />
+              <BilingualText
+                text={family.brother}
+                as="p"
+                variant="subheading"
+                className="mt-0.5 text-dark-brown"
+              />
+            </div>
+          )}
+
+          {family.residence && (
+            <div className="border-t border-antique-gold/30 pt-2.5">
+              <BilingualText
+                text={TRANSLATIONS.invitation.familiesSection.residenceLabel}
+                as="span"
+                variant="caption"
+                className="block text-[11px] text-text-brown/80"
+              />
+              <BilingualText
+                text={family.residence}
+                as="p"
+                variant="caption"
+                className="mx-auto mt-0.5 max-w-xs text-text-brown"
+              />
+            </div>
+          )}
+        </div>
+      ) : (
+        <p
+          lang={language}
+          className={cn(
+            "mt-3 max-w-xs text-sm text-text-brown/85",
+            language === "bn"
+              ? "font-bengali-sans leading-[1.7]"
+              : "font-english-sans leading-relaxed"
+          )}
+        >
+          {t(TRANSLATIONS.invitation.familiesSection.pendingMembers)}
+        </p>
+      )}
+    </div>
+  );
 
   return (
     <section
@@ -99,100 +217,10 @@ export function FamiliesUnion() {
           />
 
           {/* Bride's Family (Left) */}
-          <div className="js-reveal-item flex flex-col items-center px-4 md:px-10">
-            <BilingualText
-              text={TRANSLATIONS.invitation.familiesSection.brideSideLabel}
-              as="span"
-              variant="caption"
-              className="text-antique-gold"
-            />
-            <h3
-              lang={language}
-              className={cn(
-                "mt-2 text-dark-brown",
-                language === "bn"
-                  ? "font-bengali-serif text-2xl font-bold sm:text-3xl"
-                  : "font-english-serif text-3xl font-semibold sm:text-4xl"
-              )}
-            >
-              {t(brideFamily.surnameTitle)}
-            </h3>
-            <BilingualText
-              text={brideFamily.relationNote}
-              as="p"
-              variant="caption"
-              className="mt-1.5 text-vermilion/85"
-            />
-            {brideFamily.father && brideFamily.mother ? (
-              <div className="mt-5 space-y-2.5">
-                <div>
-                  <BilingualText
-                    text={TRANSLATIONS.invitation.familiesSection.fatherLabel}
-                    as="span"
-                    variant="caption"
-                    className="block text-[11px] text-text-brown/80"
-                  />
-                  <BilingualText
-                    text={brideFamily.father}
-                    as="p"
-                    variant="subheading"
-                    className="mt-0.5 text-dark-brown"
-                  />
-                </div>
-
-                <BilingualText
-                  text={TRANSLATIONS.invitation.familiesSection.andLabel}
-                  as="span"
-                  variant="caption"
-                  className="block text-antique-gold"
-                />
-
-                <div>
-                  <BilingualText
-                    text={TRANSLATIONS.invitation.familiesSection.motherLabel}
-                    as="span"
-                    variant="caption"
-                    className="block text-[11px] text-text-brown/80"
-                  />
-                  <BilingualText
-                    text={brideFamily.mother}
-                    as="p"
-                    variant="subheading"
-                    className="mt-0.5 text-dark-brown"
-                  />
-                </div>
-
-                {brideFamily.brother && (
-                  <div className="border-t border-antique-gold/30 pt-2.5">
-                    <BilingualText
-                      text={TRANSLATIONS.invitation.familiesSection.brotherLabel}
-                      as="span"
-                      variant="caption"
-                      className="block text-[11px] text-text-brown/80"
-                    />
-                    <BilingualText
-                      text={brideFamily.brother}
-                      as="p"
-                      variant="subheading"
-                      className="mt-0.5 text-dark-brown"
-                    />
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p
-                lang={language}
-                className={cn(
-                  "mt-3 max-w-xs text-sm text-text-brown/85",
-                  language === "bn"
-                    ? "font-bengali-sans leading-[1.7]"
-                    : "font-english-sans leading-relaxed"
-                )}
-              >
-                {t(TRANSLATIONS.invitation.familiesSection.pendingMembers)}
-              </p>
-            )}
-          </div>
+          {renderFamilyColumn(
+            brideFamily,
+            TRANSLATIONS.invitation.familiesSection.brideSideLabel
+          )}
 
           {/* Mobile Horizontal Hairline */}
           <div
@@ -201,49 +229,34 @@ export function FamiliesUnion() {
           />
 
           {/* Groom's Family (Right) */}
-          <div className="js-reveal-item flex flex-col items-center px-4 md:px-10">
+          {renderFamilyColumn(
+            groomFamily,
+            TRANSLATIONS.invitation.familiesSection.groomSideLabel
+          )}
+        </div>
+
+        {brideFamily.inviter && (
+          <div className="js-reveal-item mt-9 inline-flex flex-col items-center rounded-2xl border border-antique-gold/40 bg-warm-cream/55 px-6 py-3">
             <BilingualText
-              text={TRANSLATIONS.invitation.familiesSection.groomSideLabel}
+              text={TRANSLATIONS.invitation.familiesSection.inviterLabel}
               as="span"
               variant="caption"
-              className="text-antique-gold"
+              className="text-[11px] text-vermilion/85"
             />
-            <h3
-              lang={language}
-              className={cn(
-                "mt-2 text-dark-brown",
-                language === "bn"
-                  ? "font-bengali-serif text-2xl font-bold sm:text-3xl"
-                  : "font-english-serif text-3xl font-semibold sm:text-4xl"
-              )}
-            >
-              {t(groomFamily.surnameTitle)}
-            </h3>
             <BilingualText
-              text={groomFamily.relationNote}
+              text={brideFamily.inviter}
               as="p"
-              variant="body"
-              className="mt-2 font-medium text-vermilion/90"
+              variant="subheading"
+              className="mt-0.5 text-dark-brown"
             />
-            <p
-              lang={language}
-              className={cn(
-                "mt-3 max-w-xs text-sm text-text-brown/85",
-                language === "bn"
-                  ? "font-bengali-sans leading-[1.7]"
-                  : "font-english-sans leading-relaxed"
-              )}
-            >
-              {t(TRANSLATIONS.invitation.familiesSection.pendingMembers)}
-            </p>
           </div>
-        </div>
+        )}
 
         <div className="js-reveal-item">
           <OrnamentalDivider
             variant="filigree"
             tone="gold"
-            className="mx-auto mt-12 max-w-xs"
+            className="mx-auto mt-10 max-w-xs"
           />
         </div>
       </div>

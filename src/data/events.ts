@@ -14,8 +14,8 @@ export interface WeddingEventItem {
 
 /**
  * Centralized ceremony schedule.
- * Only the primary wedding date (25 January 2027) is confirmed;
- * additional ceremony dates, timings, and venues remain pending until supplied.
+ * Primary wedding ceremony (29 January 2027 / 14 Magh 1433, 7:00 PM at Prabhasini Banquet) is confirmed;
+ * pre/post ceremony timings remain pending until supplied.
  */
 export const WEDDING_EVENTS: WeddingEventItem[] = [
   {
@@ -88,16 +88,16 @@ export const WEDDING_EVENTS: WeddingEventItem[] = [
       en: "The Wedding Ceremony",
     },
     date: {
-      bn: "২৫ জানুয়ারি, ২০২৭",
-      en: "25 January 2027",
+      bn: "২৯ জানুয়ারি, ২০২৭ (১৪ই মাঘ)",
+      en: "29 January 2027 (14 Magh)",
     },
     time: {
-      bn: "লগ্ন সময় — নির্ধারিত হবে",
-      en: "Timing — Pending",
+      bn: "সন্ধ্যা ৭ ঘটিকায়",
+      en: "7:00 PM (Evening)",
     },
     venue: {
-      bn: "প্রবাসিনী ব্যাঙ্কোয়েট, সোদপুর",
-      en: "Pravashini Banquet, Sodepur",
+      bn: "প্রভাসিনী ব্যাঙ্কোয়েট, এইচ বি টাউন, সোদপুর",
+      en: "Prabhasini Banquet, HB Town, Sodepur",
     },
     description: {
       bn: "সানাইয়ের সুরে শুভদৃষ্টি, মালাবদল, সাতপাক ও সিঁদুরদানের মাধ্যমে দুটি হৃদয়ের পবিত্র মিলন।",
