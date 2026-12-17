@@ -83,7 +83,7 @@ export function ArchedPortraitCard({
                 sizes="(max-width: 640px) 270px, 310px"
                 className={cn(
                   "object-cover",
-                  role === "groom" ? "object-[50%_24%]" : "object-top"
+                  role === "groom" ? "object-[50%_62%]" : "object-[50%_18%]"
                 )}
               />
             ) : (
