@@ -29,6 +29,7 @@ import { BrideShowcase } from "./BrideShowcase";
 import { GroomShowcase } from "./GroomShowcase";
 import { FamiliesUnion } from "./FamiliesUnion";
 import { WeddingDayCountdown } from "./WeddingDayCountdown";
+import { CoupleGallery } from "./CoupleGallery";
 import { FormalInvitationCard } from "./FormalInvitationCard";
 import { CeremonySchedule } from "./CeremonySchedule";
 import { VenueShowcase } from "./VenueShowcase";
@@ -40,6 +41,7 @@ const SECTION_DOTS = [
   { id: "groom", label: TRANSLATIONS.invitation.navDots.groom },
   { id: "families", label: TRANSLATIONS.invitation.navDots.families },
   { id: "wedding-day", label: TRANSLATIONS.invitation.navDots.weddingDay },
+  { id: "moments", label: TRANSLATIONS.invitation.navDots.moments },
   {
     id: "invitation-letter",
     label: TRANSLATIONS.invitation.navDots.invitationLetter,
@@ -129,6 +131,7 @@ export function WeddingInvitationExperience() {
         animateSectionChildrenSlow("#groom");
         animateSectionChildrenSlow("#families");
         animateSectionChildrenSlow("#wedding-day");
+        animateSectionChildrenSlow("#moments");
         animateSectionChildrenSlow("#invitation-letter");
         animateSectionChildrenSlow("#schedule");
         animateTimelineSpine(".js-timeline-spine");
@@ -343,6 +346,7 @@ export function WeddingInvitationExperience() {
             <GroomShowcase />
             <FamiliesUnion />
             <WeddingDayCountdown />
+            <CoupleGallery />
             <FormalInvitationCard />
             <CeremonySchedule />
             <VenueShowcase />

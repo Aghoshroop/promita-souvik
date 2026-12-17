@@ -250,6 +250,20 @@ export const TRANSLATIONS = {
         en: "Close Letter",
       },
     },
+    momentsSection: {
+      eyebrow: {
+        bn: "ছোট্ট মিষ্টি মুহূর্ত",
+        en: "Cherished Moments",
+      },
+      title: {
+        bn: "আমাদের গল্প",
+        en: "Our Story",
+      },
+      photoPending: {
+        bn: "যুগল আলোকচিত্র শীঘ্রই যুক্ত হবে",
+        en: "Couple Photo — Coming Soon",
+      },
+    },
     scheduleSection: {
       eyebrow: {
         bn: "মাঙ্গলিক দিনসূচি",
@@ -362,6 +376,7 @@ export const TRANSLATIONS = {
       groom: { bn: "বর পরিচিতি", en: "The Groom" },
       families: { bn: "দুই পরিবার", en: "Families" },
       weddingDay: { bn: "শুভ দিন", en: "Wedding Day" },
+      moments: { bn: "আমাদের গল্প", en: "Our Story" },
       invitationLetter: { bn: "নিমন্ত্রণপত্র", en: "Invitation" },
       schedule: { bn: "অনুষ্ঠান সূচি", en: "Schedule" },
       venue: { bn: "বিবাহ বাসর", en: "Venue" },
