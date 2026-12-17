@@ -18,8 +18,17 @@ export function CeremonySchedule() {
   return (
     <section
       id="schedule"
-      className="wedding-texture-overlay relative z-30 overflow-hidden bg-gradient-to-b from-ivory via-ivory to-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
+      className="relative z-30 overflow-hidden bg-warm-cream px-4 pt-20 pb-36 text-dark-brown sm:px-6 sm:pb-32 md:py-24 lg:px-8"
+      style={{
+        background:
+          "linear-gradient(180deg, #F7F0DE 0%, #F7F0DE 55%, #EDE1C5 100%)",
+      }}
     >
+      {/* Subtle artisanal paper grain */}
+      <div
+        aria-hidden="true"
+        className="wedding-texture-overlay pointer-events-none absolute inset-0"
+      />
       {/* Subtle centered mandala watermark behind middle of timeline */}
       <div
         aria-hidden="true"

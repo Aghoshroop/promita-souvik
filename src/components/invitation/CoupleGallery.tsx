@@ -271,8 +271,17 @@ export function CoupleGallery() {
   return (
     <section
       id="moments"
-      className="wedding-texture-overlay relative z-20 flex min-h-[100svh] w-full items-center overflow-hidden bg-gradient-to-b from-warm-cream via-warm-cream/95 to-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
+      className="relative z-20 flex min-h-[100svh] w-full items-center overflow-hidden bg-warm-cream px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
+      style={{
+        background:
+          "linear-gradient(180deg, #EDE1C5 0%, #F2E8D1 60%, #F7F0DE 100%)",
+      }}
     >
+      {/* Subtle artisanal paper grain */}
+      <div
+        aria-hidden="true"
+        className="wedding-texture-overlay pointer-events-none absolute inset-0"
+      />
       {/* Subtle rotating corner mandala watermarks */}
       <div
         aria-hidden="true"

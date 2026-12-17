@@ -25,10 +25,10 @@ export function VenueShowcase() {
       id="venue"
       className="wedding-texture-overlay relative z-20 flex min-h-[84svh] w-full items-center overflow-x-clip bg-ivory px-4 py-24 text-dark-brown sm:px-6 lg:px-8"
     >
-      {/* Top-Left & Top-Right Symmetrical Marigold Garlands tucked cleanly under Section 7 (#schedule z-30) */}
+      {/* Top-Left & Top-Right Symmetrical Marigold Garlands tucked cleanly behind solid Section 7 (#schedule z-30) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-3 left-0 z-[5] sm:-top-4"
+        className="pointer-events-none absolute -top-8 left-0 z-[5] sm:-top-11 md:-top-14"
       >
         <div className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]">
           <Image
@@ -44,7 +44,7 @@ export function VenueShowcase() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-3 right-0 z-[5] sm:-top-4"
+        className="pointer-events-none absolute -top-8 right-0 z-[5] sm:-top-11 md:-top-14"
       >
         <div
           className="animate-garland-sway w-[96px] sm:w-[145px] md:w-[175px]"
