@@ -150,7 +150,10 @@ function GalleryRow({ items, wirePath }: GalleryRowProps) {
                         alt={t(item.alt)}
                         fill
                         sizes="(max-width: 640px) 270px, (max-width: 1024px) 280px, 260px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className={cn(
+                          "object-cover transition-transform duration-700 ease-out group-hover:scale-105",
+                          item.objectPositionClass ?? "object-center"
+                        )}
                       />
                     ) : (
                       <div className="relative flex h-full w-full flex-col items-center justify-center p-4 text-center text-ivory">

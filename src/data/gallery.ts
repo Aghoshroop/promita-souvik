@@ -6,6 +6,7 @@ export interface CoupleMomentItem {
   caption: LocalizedText;
   subCaption: LocalizedText;
   photoSrc: string | null;
+  objectPositionClass?: string;
   alt: LocalizedText;
   tiltClass: string;
   desktopOffsetClass: string;
@@ -14,7 +15,6 @@ export interface CoupleMomentItem {
 /**
  * Centralized 8-frame couple photography Polaroid gallery ("আমাদের গল্প").
  * Displayed as 2 hanging rows of 4 columns on desktop (2×2 on tablet, single cascade on mobile).
- * Replace `photoSrc: null` with `/images/gallery-1.jpg`, etc., when actual couple photos are ready.
  */
 export const COUPLE_GALLERY: CoupleMomentItem[] = [
   {
@@ -28,10 +28,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "প্রমিতা ও সৌভিক",
       en: "Promita & Souvik",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-1.jpg",
+    objectPositionClass: "object-[50%_74%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ১",
-      en: "Promita and Souvik couple moment 1",
+      bn: "ভিক্টোরিয়া মেমোরিয়ালের সামনে প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik in front of Victoria Memorial",
     },
     tiltClass: "-rotate-2 lg:-rotate-[2.5deg]",
     desktopOffsetClass: "lg:mt-[14px]",
@@ -47,10 +48,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "ভালোবাসার গল্প",
       en: "A Timeless Bond",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-2.jpg",
+    objectPositionClass: "object-[50%_52%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ২",
-      en: "Promita and Souvik couple moment 2",
+      bn: "হেরিটেজ ল্যাম্পপোস্টের পাশে প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik beside a vintage lamppost",
     },
     tiltClass: "rotate-1.5 lg:rotate-[1.8deg]",
     desktopOffsetClass: "lg:mt-[32px]",
@@ -66,10 +68,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "হাতে হাত রেখে",
       en: "Hand in Hand",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-3.jpg",
+    objectPositionClass: "object-[50%_38%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৩",
-      en: "Promita and Souvik couple moment 3",
+      bn: "হাতে হাত রেখে হাঁটছেন প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik walking hand in hand",
     },
     tiltClass: "-rotate-1.5 lg:-rotate-[1.6deg]",
     desktopOffsetClass: "lg:mt-[32px]",
@@ -85,10 +88,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "শুভ পরিণয়",
       en: "Shubho Porinoy",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-4.jpg",
+    objectPositionClass: "object-[42%_40%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৪",
-      en: "Promita and Souvik couple moment 4",
+      bn: "সবুজ বেঞ্চে বসে প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik smiling together on a park bench",
     },
     tiltClass: "rotate-2 lg:rotate-[2.2deg]",
     desktopOffsetClass: "lg:mt-[14px]",
@@ -104,10 +108,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "একসাথে পথচলা",
       en: "Together Forever",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-5.jpg",
+    objectPositionClass: "object-[46%_42%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৫",
-      en: "Promita and Souvik couple moment 5",
+      bn: "বই হাতে হাস্যোজ্জ্বল প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik sharing a cheerful moment with a book",
     },
     tiltClass: "rotate-1.5 lg:rotate-[2deg]",
     desktopOffsetClass: "lg:mt-[14px]",
@@ -123,10 +128,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "সানাইয়ের সুরে",
       en: "Echoes of Shehnai",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-6.jpg",
+    objectPositionClass: "object-[48%_48%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৬",
-      en: "Promita and Souvik couple moment 6",
+      bn: "সবুজ ঘাসে বসে প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik sitting together on the green lawn",
     },
     tiltClass: "-rotate-2 lg:-rotate-[2.2deg]",
     desktopOffsetClass: "lg:mt-[32px]",
@@ -142,10 +148,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "১৪ই মাঘ, ১৪৩৩",
       en: "14 Magh 1433",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-7.jpg",
+    objectPositionClass: "object-[48%_46%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৭",
-      en: "Promita and Souvik couple moment 7",
+      bn: "দিঘির ধারে গাছের ছায়ায় প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik seated along the lakeside stone wall",
     },
     tiltClass: "rotate-1.5 lg:rotate-[1.6deg]",
     desktopOffsetClass: "lg:mt-[32px]",
@@ -161,10 +168,11 @@ export const COUPLE_GALLERY: CoupleMomentItem[] = [
       bn: "২৯ জানুয়ারি, ২০২৭",
       en: "29 January 2027",
     },
-    photoSrc: null,
+    photoSrc: "/images/gallery-8.jpg",
+    objectPositionClass: "object-[52%_46%]",
     alt: {
-      bn: "প্রমিতা ও সৌভিকের যুগল মুহূর্ত ৮",
-      en: "Promita and Souvik couple moment 8",
+      bn: "সবুজ প্রাঙ্গণে পাশাপাশি প্রমিতা ও সৌভিক",
+      en: "Promita and Souvik strolling across the green lawn",
     },
     tiltClass: "-rotate-1.5 lg:-rotate-[2deg]",
     desktopOffsetClass: "lg:mt-[14px]",
